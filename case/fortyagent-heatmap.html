@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FortyAgent — In-Dashboard AI Agent — Case Study — Mustafa Hamdy</title>
+<meta name="description" content="Case study: FortyAgent — a production agentic AI assistant embedded in the FortyGuard dashboard. Chat request → intent interpretation → tool selection → heatmap creation." />
+<meta name="theme-color" content="#0b0a09" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=JetBrains+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#body">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Mustafa Hamdy<span class="dot">.</span></a>
+    <ul>
+      <li class="hide-sm"><a class="link" href="../index.html#work">Work</a></li>
+      <li class="hide-sm"><a class="link" href="../index.html#contact">Contact</a></li>
+      <li><a class="btn sm primary" href="../Mustafa-Hamdy-CV.pdf" download>Résumé</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="body">
+<section class="cstop">
+  <div class="wrap">
+    <a class="back" href="../index.html#work">← All work</a>
+    <div class="cshero">
+      <div class="eyebrow" style="margin-bottom:16px">Case Study <span class="dot">/</span> Agentic AI · Product Feature</div>
+      <h1>FortyAgent — <em>In-Dashboard AI Agent</em></h1>
+      <p class="sub">Users describe the heatmap they need in plain language inside the dashboard chat. The agent interprets the request, selects the right tool, creates the heatmap, and attaches it to their account — no manual configuration.</p>
+      <div class="actions">
+        <a class="btn ghost" href="../index.html#work">More case studies</a>
+        <a class="btn ghost" href="../Mustafa-Hamdy-CV.pdf" download>Résumé</a>
+      </div>
+    </div>
+    <div class="hero-shot"><img src="../workflows/35-fortyagent-heatmap.png" alt="n8n workflow: FortyAgent main agent with create_heatmap tool"></div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="facts">
+      <div class="f"><div class="fk">Role</div><div class="fv">Design, build &amp; operate</div></div>
+      <div class="f"><div class="fk">Stack</div><div class="fv">n8n · AWS Bedrock · Tool Calling · FortyGuard API</div></div>
+      <div class="f"><div class="fk">Type</div><div class="fv">Agentic AI (chat webhook, two workflows)</div></div>
+      <div class="f"><div class="fk">Impact</div><div class="fv">Heatmaps from natural language · live in production</div></div>
+    </div>
+
+    <div class="cbody">
+      <div class="block">
+        <h2><span class="n">01</span>Overview</h2>
+        <p>FortyAgent is a production AI agent embedded in the FortyGuard product dashboard. It receives natural-language requests from a chat UI, understands what the user wants, and executes real dashboard actions. Its flagship action is heatmap creation: the agent prepares the parameters, calls the heatmap creation workflow, monitors its status, and returns the finished map to the requesting user's account.</p>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">02</span>Business problem</h2>
+        <p>Creating a heatmap required manually configuring parameters in the dashboard — a friction point for non-technical users. The goal: let any user say what they need in one chat message and have the system do the rest, reliably enough to run inside the product.</p>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">03</span>Architecture</h2>
+        <div class="diagram">
+          <div class="legend"><span><i class="i-trig"></i>Trigger</span><span><i class="i-ai"></i>AI</span><span><i class="i-int"></i>Integration</span><span><i class="i-store"></i>Storage</span></div>
+          <div class="arch" role="img" aria-label="A dashboard chat webhook triggers the main agent workflow; the AI layer normalizes and interprets the request and selects a tool; the create_heatmap tool workflow validates parameters, builds the API payload, submits the request, and monitors status; the output is returned to the dashboard chat and the heatmap is attached to the user.">
+            <div class="tier"><div class="tl">Trigger</div><div class="tn"><span class="node trig">Dashboard Chat UI → webhook</span></div></div>
+            <div class="tier"><div class="tl">AI layer</div><div class="tn"><span class="node ai">Normalize + validate request</span><span class="node ai">Intent interpretation (Bedrock)</span><span class="node ai">Tool selection</span></div></div>
+            <div class="tier"><div class="tl">Tool workflow</div><div class="tn"><span class="node int">Validate heatmap params</span><span class="node int">Build API payload</span><span class="node int">Submit + monitor status</span></div></div>
+            <div class="tier"><div class="tl">Output</div><div class="tn"><span class="node int">Heatmap attached to user</span><span class="node store">Chat response</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">04</span>Workflow</h2>
+        <div class="diagram">
+          <div class="flow" role="img" aria-label="Chat webhook, normalize request, validate, AI agent interprets and selects tool, create_heatmap tool runs with validation and monitoring, result fetched and returned to chat.">
+            <span class="node trig">Chat webhook</span><span class="arrow">→</span><span class="node int">Normalize request</span><span class="arrow">→</span><span class="node int">Validate</span><span class="arrow">→</span><span class="node ai">AI agent (intent)</span><span class="arrow">→</span><span class="node ai">Tool selection</span><span class="arrow">→</span><span class="node int">create_heatmap tool</span><span class="arrow">→</span><span class="node int">Status monitoring</span><span class="arrow">→</span><span class="node int">Chat response</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">05</span>Screenshots</h2>
+        <div class="gallery solo">
+          <figure><a href="../workflows/35-fortyagent-heatmap.png" target="_blank" rel="noopener"><img src="../workflows/35-fortyagent-heatmap.png" alt="n8n workflow: FortyAgent main workflow" loading="lazy"></a><figcaption>FortyAgent — main agent workflow with create_heatmap tool</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">06</span>AI components</h2>
+        <ul>
+          <li>An AWS Bedrock-powered agent interprets the free-form chat request and extracts the heatmap intent.</li>
+          <li>Tool calling: the agent selects and invokes the <b>create_heatmap</b> tool workflow with structured parameters.</li>
+          <li>Structured outputs keep the agent's response machine-safe for the dashboard chat UI.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">07</span>Integrations</h2>
+        <ul>
+          <li><b>Dashboard Chat UI</b> — inbound requests and final responses over webhook.</li>
+          <li><b>FortyGuard Heatmap API</b> — heatmap creation, status polling, result retrieval.</li>
+          <li><b>n8n sub-workflow architecture</b> — main agent workflow + dedicated tool workflow.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">08</span>Technical challenges</h2>
+        <ul>
+          <li>Free-form chat → strict API parameters: validation gates on both the request and the tool side.</li>
+          <li>Asynchronous heatmap creation: the tool workflow monitors status and only reports success on a finished map.</li>
+          <li>Attributing every action to the correct dashboard user via session/user context passed through the webhook.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">09</span>Reliability engineering</h2>
+        <ul>
+          <li><b>Two-workflow separation:</b> agent reasoning and tool execution are isolated — the tool validates independently.</li>
+          <li><b>Request validation:</b> invalid or incomplete chat requests are rejected with a clear response, never executed.</li>
+          <li><b>Status monitoring:</b> creation is confirmed against the API before the user is told it succeeded.</li>
+          <li><b>Extensible tool registry:</b> new actions plug in as additional tool workflows without touching the agent core.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">10</span>Business impact</h2>
+        <div class="itiles">
+          <div class="it"><div class="n">1<em> msg</em></div><div class="l">Chat request → finished heatmap</div></div>
+          <div class="it alt"><div class="n">0</div><div class="l">Manual configuration steps</div></div>
+          <div class="it"><div class="n">2</div><div class="l">Workflows: agent + tool</div></div>
+          <div class="it alt"><div class="n">Live</div><div class="l">In the product dashboard</div></div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">11</span>Lessons learned</h2>
+        <p>Splitting the agent from its tools is what makes agentic AI production-safe: the LLM decides, but a deterministic, validated workflow executes. Every new capability becomes a new tool — not a bigger prompt.</p>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">12</span>Future improvements</h2>
+        <ul>
+          <li>Add more dashboard actions as tools (reports, exports, saved views).</li>
+          <li>Multi-turn parameter clarification when a request is ambiguous.</li>
+          <li>Per-user action history and undo.</li>
+        </ul>
+      </div>
+
+      <div class="nextcase">
+        <div><div class="l">Next case</div><a href="hackathon-ops-suite.html">Hackathon Operations Platform →</a></div>
+        <a class="btn ghost" href="../index.html#work">All work</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><div>© <span id="yr">2026</span> · Mustafa Hamdy</div><div>AI Automation Engineer</div></div></footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>

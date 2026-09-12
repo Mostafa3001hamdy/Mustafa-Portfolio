@@ -4,10 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Mustafa Hamdy — AI Automation Engineer</title>
-<meta name="description" content="AI Automation Engineer building production AI systems — 100+ n8n workflows integrating LLMs, OCR, and 20+ APIs. Scannable case studies with architecture, metrics, and business impact." />
+<meta name="description" content="AI Automation Engineer building production AI systems — 100+ n8n workflows, in-product AI agents, and support chatbots integrating LLMs, OCR, and 20+ APIs. Scannable case studies with architecture, metrics, and business impact." />
 <meta name="theme-color" content="#0b0a09" />
 <meta property="og:title" content="Mustafa Hamdy — AI Automation Engineer" />
-<meta property="og:description" content="Production AI automation systems: 100+ n8n workflows, LLMs, OCR, 20+ integrations — built to survive production." />
+<meta property="og:description" content="Production AI automation systems: 100+ n8n workflows, AI agents & chatbots, LLMs, OCR, 20+ integrations — built to survive production." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://mostafa3001hamdy.github.io/Mustafa-Portfolio/" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,7 +37,7 @@
   <div class="wrap">
     <div class="tagpill"><span class="pulse" aria-hidden="true"></span>AI Automation Engineer · Open to remote</div>
     <h1>I build production <span class="hero-ac">AI automation</span> systems.</h1>
-    <p class="sub">100+ n8n workflows integrating LLMs, OCR, and 20+ APIs — the systems that replace manual work for teams and keep running unattended, with retries, validation, and monitoring built in.</p>
+    <p class="sub">100+ n8n workflows, in-product AI agents, and support chatbots — LLMs, OCR, and 20+ APIs wired into systems that replace manual work and keep running unattended, with retries, validation, and monitoring built in.</p>
     <div class="actions">
       <a class="btn primary" href="#work">View work →</a>
       <a class="btn ghost" href="Mustafa-Hamdy-CV.pdf" download>Download résumé</a>
@@ -54,7 +54,7 @@
       <div class="m"><div class="n">400<em>+</em></div><div class="l">Profiles orchestrated</div></div>
       <div class="m"><div class="n">25<em>k+</em></div><div class="l">Contacts AI-segmented</div></div>
       <div class="m"><div class="n">4,740</div><div class="l">Profiles enriched → 10 calls</div></div>
-      <div class="m"><div class="n">785</div><div class="l">Verified senior contacts</div></div>
+      <div class="m"><div class="n">25<em>+</em></div><div class="l">Hackathon ops workflows</div></div>
     </div>
   </div>
 </section>
@@ -64,9 +64,62 @@
   <div class="wrap">
     <div class="shead reveal">
       <h2>Selected <em>work.</em></h2>
-      <p>Ten production systems, strongest first. Full architecture, reliability, and impact live in each case study.</p>
+      <p>Fourteen production systems, strongest first — including in-product AI agents, agentic support, and chatbots. Full architecture, reliability, and impact live in each case study.</p>
     </div>
     <div class="grid feature">
+
+      <!-- NEW: FortyAgent -->
+      <article class="pcard reveal">
+        <div class="shot"><img src="workflows/35-fortyagent-heatmap.png" alt="n8n workflow: FortyAgent in-dashboard AI agent with create_heatmap tool" loading="lazy" decoding="async"></div>
+        <div class="body">
+          <div class="cat ai">Agentic AI · Product</div>
+          <h3>FortyAgent — In-Dashboard AI Agent</h3>
+          <p class="desc">A conversational agent living inside the FortyGuard dashboard: users describe the heatmap they need in plain language, and the agent interprets intent, picks the tool, validates parameters, and creates the map under their account.</p>
+          <div class="impact"><b>Chat → intent → tool → heatmap</b> · live in production</div>
+          <div class="chips"><span class="chip">n8n</span><span class="chip">AWS Bedrock</span><span class="chip">Tool Calling</span><span class="chip">FortyGuard API</span></div>
+          <div class="cta"><a class="btn sm primary" href="case/fortyagent-heatmap.html">Case study →</a></div>
+        </div>
+      </article>
+
+      <!-- NEW: Hackathon Ops -->
+      <article class="pcard reveal">
+        <div class="shot"><img src="workflows/38-hackathon-registration.png" alt="n8n workflow: hackathon registration automation with validation and dedup" loading="lazy" decoding="async"></div>
+        <div class="body">
+          <div class="cat ai">AI Ops · Events</div>
+          <h3>Hackathon Operations Platform</h3>
+          <p class="desc">25+ workflows run the FortyGuard Hackathon end to end — registration, Stage-0 eligibility screening, AI team matching, auto-created private Slack channels, AI video-transcript summaries for judges, daily briefs, and voting.</p>
+          <div class="impact"><b>25+ workflows</b> · a full event on autopilot</div>
+          <div class="chips"><span class="chip">n8n</span><span class="chip">Slack API</span><span class="chip">GitHub API</span><span class="chip">AWS Bedrock</span><span class="chip">Sheets</span></div>
+          <div class="cta"><a class="btn sm primary" href="case/hackathon-ops-suite.html">Case study →</a></div>
+        </div>
+      </article>
+
+      <!-- NEW: AI Team Support Agent -->
+      <article class="pcard reveal">
+        <div class="shot"><img src="workflows/36-ai-team-support-agent.png" alt="n8n workflow: AI Team Support Agent with analysis, proposal, and human approval gates" loading="lazy" decoding="async"></div>
+        <div class="body">
+          <div class="cat ai">Agentic AI · Support</div>
+          <h3>AI Team Support Agent</h3>
+          <p class="desc">An email-driven support agent: it reads participant requests, verifies the latest participant, team, and invitation records, proposes the exact change (leave / join / create a team), and executes it only after a human Approve — then notifies everyone affected.</p>
+          <div class="impact"><b>AI proposes · human approves</b> · 0 unapproved changes</div>
+          <div class="chips"><span class="chip">n8n</span><span class="chip">AWS Bedrock</span><span class="chip">Gmail</span><span class="chip">Sheets</span><span class="chip">Human-in-the-Loop</span></div>
+          <div class="cta"><a class="btn sm primary" href="case/hackathon-ops-suite.html">Case study →</a></div>
+        </div>
+      </article>
+
+      <!-- NEW: Slack AI Support -->
+      <article class="pcard reveal">
+        <div class="shot"><img src="workflows/37-slack-ai-support-bot.png" alt="n8n workflow: Slack AI support chatbot with Bedrock, memory, and Google Docs knowledge base" loading="lazy" decoding="async"></div>
+        <div class="body">
+          <div class="cat ai">AI Chatbot · Support</div>
+          <h3>Slack AI Support Chatbot</h3>
+          <p class="desc">A mention-triggered support assistant in the help channels: AWS Bedrock with a fallback model, per-user conversation memory, and answers grounded in the official Google Docs knowledge base — instant, accurate, on demand.</p>
+          <div class="impact"><b>Instant answers</b> · KB-grounded · per-user memory</div>
+          <div class="chips"><span class="chip">n8n</span><span class="chip">AWS Bedrock</span><span class="chip">Slack API</span><span class="chip">Google Docs KB</span></div>
+          <div class="cta"><a class="btn sm primary" href="case/slack-ai-support.html">Case study →</a></div>
+        </div>
+      </article>
+
 
       <!-- 1 -->
       <article class="pcard reveal">

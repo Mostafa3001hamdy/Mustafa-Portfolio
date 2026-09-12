@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Slack AI Support Chatbot — Case Study — Mustafa Hamdy</title>
+<meta name="description" content="Case study: a mention-triggered Slack support chatbot on AWS Bedrock with a fallback model, per-user conversation memory, and Google Docs knowledge-base retrieval." />
+<meta name="theme-color" content="#0b0a09" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=JetBrains+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#body">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Mustafa Hamdy<span class="dot">.</span></a>
+    <ul>
+      <li class="hide-sm"><a class="link" href="../index.html#work">Work</a></li>
+      <li class="hide-sm"><a class="link" href="../index.html#contact">Contact</a></li>
+      <li><a class="btn sm primary" href="../Mustafa-Hamdy-CV.pdf" download>Résumé</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="body">
+<section class="cstop">
+  <div class="wrap">
+    <a class="back" href="../index.html#work">← All work</a>
+    <div class="cshero">
+      <div class="eyebrow" style="margin-bottom:16px">Case Study <span class="dot">/</span> AI Chatbot · Support</div>
+      <h1>Slack AI <em>Support Chatbot</em></h1>
+      <p class="sub">Mention the bot in a help channel and get an instant, accurate answer — grounded in the official knowledge base, aware of your conversation history, and quiet unless asked.</p>
+      <div class="actions">
+        <a class="btn ghost" href="../index.html#work">More case studies</a>
+        <a class="btn ghost" href="../Mustafa-Hamdy-CV.pdf" download>Résumé</a>
+      </div>
+    </div>
+    <div class="hero-shot"><img src="../workflows/37-slack-ai-support-bot.png" alt="n8n workflow: Slack AI support chatbot with Bedrock model, simple memory, and Google Docs tool"></div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="facts">
+      <div class="f"><div class="fk">Role</div><div class="fv">Design, build &amp; operate</div></div>
+      <div class="f"><div class="fk">Stack</div><div class="fv">n8n · AWS Bedrock · Slack API · Google Docs KB</div></div>
+      <div class="f"><div class="fk">Type</div><div class="fv">Event-driven chatbot (Slack trigger)</div></div>
+      <div class="f"><div class="fk">Impact</div><div class="fv">Instant support in help channels · 24/7</div></div>
+    </div>
+
+    <div class="cbody">
+      <div class="block">
+        <h2><span class="n">01</span>Overview</h2>
+        <p>An AI support assistant living in the Slack help channels (<i>help-general</i>, <i>help-technical</i>). It validates the sender and channel, checks that the bot was explicitly mentioned, then answers through an AI agent wired to AWS Bedrock — with a fallback model, per-user conversation memory, and retrieval from the official FortyGuard knowledge base in Google Docs.</p>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">02</span>Business problem</h2>
+        <p>Hackathon participants and users asked the same technical and event questions around the clock, and every answer cost the team response time. Support needed to be instant and consistent — but a bot that replies to every message creates noise, so it had to answer only when asked.</p>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">03</span>Architecture</h2>
+        <div class="diagram">
+          <div class="legend"><span><i class="i-trig"></i>Trigger</span><span><i class="i-ai"></i>AI</span><span><i class="i-int"></i>Integration</span><span><i class="i-store"></i>Storage</span></div>
+          <div class="arch" role="img" aria-label="A Slack trigger feeds sender, channel, and mention validation; the AI agent uses Bedrock models, simple memory, and a Google Docs knowledge-base tool; the reply is posted back to the Slack thread.">
+            <div class="tier"><div class="tl">Trigger</div><div class="tn"><span class="node trig">Slack message event</span></div></div>
+            <div class="tier"><div class="tl">Gates</div><div class="tn"><span class="node int">Sender validation (no bots)</span><span class="node int">Channel allowlist</span><span class="node int">Mention-only check</span></div></div>
+            <div class="tier"><div class="tl">AI layer</div><div class="tn"><span class="node ai">AI agent</span><span class="node ai">Bedrock primary + fallback</span><span class="node store">Per-user memory</span><span class="node ai">Google Docs KB retrieval</span></div></div>
+            <div class="tier"><div class="tl">Output</div><div class="tn"><span class="node int">Slack reply</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">04</span>Workflow</h2>
+        <div class="diagram">
+          <div class="flow" role="img" aria-label="Slack trigger, validate sender, validate channel, check mention, AI agent with Bedrock, memory and knowledge base, Slack reply.">
+            <span class="node trig">Slack trigger</span><span class="arrow">→</span><span class="node int">Validate sender</span><span class="arrow">→</span><span class="node int">Validate channel</span><span class="arrow">→</span><span class="node int">Mentioned?</span><span class="arrow">→</span><span class="node ai">AI agent (Bedrock)</span><span class="arrow">→</span><span class="node store">Memory + KB</span><span class="arrow">→</span><span class="node int">Slack reply</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">05</span>Screenshots</h2>
+        <div class="gallery solo">
+          <figure><a href="../workflows/37-slack-ai-support-bot.png" target="_blank" rel="noopener"><img src="../workflows/37-slack-ai-support-bot.png" alt="n8n workflow: Slack AI chatbot" loading="lazy"></a><figcaption>Slack AI chatbot — agent with Bedrock model, memory, and Google Docs tool</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">06</span>AI components</h2>
+        <ul>
+          <li><b>AWS Bedrock chat models</b> — a primary and a fallback model for resilience if the primary fails.</li>
+          <li><b>Per-user conversation memory</b> — session key <i>ChannelID_UserID</i>, so each user's thread stays independent and context-aware.</li>
+          <li><b>Knowledge-base retrieval</b> — the agent consults the official Google Docs knowledge base when a question needs authoritative details, keeping answers consistent with documentation.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">07</span>Integrations</h2>
+        <ul>
+          <li><b>Slack API</b> — message events in, threaded replies out; channel allowlisting by ID.</li>
+          <li><b>AWS Bedrock</b> — response generation with model fallback.</li>
+          <li><b>Google Docs</b> — the living FortyGuard knowledge base the bot retrieves from.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">08</span>Technical challenges</h2>
+        <ul>
+          <li>Preventing feedback loops: the bot must never answer itself or other bots — sender validation runs first.</li>
+          <li>Noise control: the mention-only update means normal user conversation is completely ignored.</li>
+          <li>Keeping multi-user context isolated in busy shared channels via composite session keys.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">09</span>Reliability engineering</h2>
+        <ul>
+          <li><b>Model fallback:</b> a second Bedrock model takes over if the primary errors.</li>
+          <li><b>Hard gates before the LLM:</b> invalid senders, foreign channels, and unmentioned messages stop the workflow early — zero wasted AI calls.</li>
+          <li><b>Grounding:</b> KB retrieval keeps answers aligned with official docs instead of model guesses.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">10</span>Business impact</h2>
+        <div class="itiles">
+          <div class="it"><div class="n">24<em>/7</em></div><div class="l">Instant support coverage</div></div>
+          <div class="it alt"><div class="n">2</div><div class="l">Help channels served</div></div>
+          <div class="it"><div class="n">0</div><div class="l">Replies without an explicit mention</div></div>
+          <div class="it alt"><div class="n">1</div><div class="l">Source of truth: the official KB</div></div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">11</span>Lessons learned</h2>
+        <p>The gates around the LLM matter as much as the LLM: sender, channel, and mention checks turned a noisy auto-responder into an on-demand assistant people actually like. Grounding in a living Google Doc keeps the bot right as the docs evolve.</p>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">12</span>Future improvements</h2>
+        <ul>
+          <li>Escalation to a human with full conversation context when confidence is low.</li>
+          <li>Feedback reactions (👍/👎) feeding a quality log.</li>
+          <li>Expand the KB tool to multiple documents with source citations.</li>
+        </ul>
+      </div>
+
+      <div class="nextcase">
+        <div><div class="l">Next case</div><a href="whatsapp-business-card.html">WhatsApp AI Business-Card Agent →</a></div>
+        <a class="btn ghost" href="../index.html#work">All work</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><div>© <span id="yr">2026</span> · Mustafa Hamdy</div><div>AI Automation Engineer</div></div></footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>

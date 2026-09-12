@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hackathon Operations Platform — Case Study — Mustafa Hamdy</title>
+<meta name="description" content="Case study: 25+ n8n workflows running the FortyGuard Hackathon end to end — registration, eligibility screening, AI team matching, Slack channel automation, AI video summaries, daily briefs, and an AI support agent with human approval." />
+<meta name="theme-color" content="#0b0a09" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=JetBrains+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#body">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Mustafa Hamdy<span class="dot">.</span></a>
+    <ul>
+      <li class="hide-sm"><a class="link" href="../index.html#work">Work</a></li>
+      <li class="hide-sm"><a class="link" href="../index.html#contact">Contact</a></li>
+      <li><a class="btn sm primary" href="../Mustafa-Hamdy-CV.pdf" download>Résumé</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="body">
+<section class="cstop">
+  <div class="wrap">
+    <a class="back" href="../index.html#work">← All work</a>
+    <div class="cshero">
+      <div class="eyebrow" style="margin-bottom:16px">Case Study <span class="dot">/</span> AI Ops · Event Automation</div>
+      <h1>Hackathon <em>Operations Platform</em></h1>
+      <p class="sub">25+ interlocking n8n workflows run the FortyGuard Hackathon end to end — from the registration form to judged submissions — with AI doing the screening, matching, summarizing, and frontline support.</p>
+      <div class="actions">
+        <a class="btn ghost" href="../index.html#work">More case studies</a>
+        <a class="btn ghost" href="../Mustafa-Hamdy-CV.pdf" download>Résumé</a>
+      </div>
+    </div>
+    <div class="hero-shot"><img src="../workflows/36-ai-team-support-agent.png" alt="n8n workflow: AI Team Support Agent with human approval gates"></div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="facts">
+      <div class="f"><div class="fk">Role</div><div class="fv">Design, build &amp; operate</div></div>
+      <div class="f"><div class="fk">Stack</div><div class="fv">n8n · Slack API · GitHub API · AWS Bedrock · Sheets · Gmail</div></div>
+      <div class="f"><div class="fk">Type</div><div class="fv">25+ workflow platform (webhook + scheduled + manual gates)</div></div>
+      <div class="f"><div class="fk">Impact</div><div class="fv">A full hackathon on autopilot · human-approved changes</div></div>
+    </div>
+
+    <div class="cbody">
+      <div class="block">
+        <h2><span class="n">01</span>Overview</h2>
+        <p>A complete event-operations platform: participants register through the website, get validated, deduplicated, classified (solo / looking-for-team / team leader), matched into balanced teams, dropped into auto-created private Slack channels, briefed daily, screened for eligibility, and supported by AI — all the way through video-summarized submissions, voting, and testimonials.</p>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">02</span>Business problem</h2>
+        <p>Running a global hackathon means thousands of emails, team changes, eligibility checks, and Slack requests — impossible to handle manually with a small team. Every operational step needed automation, but sensitive changes (moving people between teams) still needed a human decision.</p>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">03</span>Architecture</h2>
+        <div class="diagram">
+          <div class="legend"><span><i class="i-trig"></i>Trigger</span><span><i class="i-ai"></i>AI</span><span><i class="i-int"></i>Integration</span><span><i class="i-store"></i>Storage</span></div>
+          <div class="arch" role="img" aria-label="Registration webhooks and schedules trigger the platform; an AI layer does team matching, eligibility screening, video summarization and support analysis; integrations span Slack, GitHub, Gmail and Sheets; outputs are teams, channels, briefs, verdicts and approved support actions.">
+            <div class="tier"><div class="tl">Triggers</div><div class="tn"><span class="node trig">Registration webhook</span><span class="node trig">Schedules</span><span class="node trig">Support emails</span><span class="node trig">Manual gates</span></div></div>
+            <div class="tier"><div class="tl">AI layer</div><div class="tn"><span class="node ai">Team matching (tz · idea · experience)</span><span class="node ai">Stage-0 screening verdicts</span><span class="node ai">Video transcript summaries</span><span class="node ai">Support request analysis</span></div></div>
+            <div class="tier"><div class="tl">Integrations</div><div class="tn"><span class="node int">Slack channels + invites</span><span class="node int">GitHub repo checks</span><span class="node int">Gmail sequences</span><span class="node store">Sheets registry</span></div></div>
+            <div class="tier"><div class="tl">Output</div><div class="tn"><span class="node int">Teams · briefs · verdicts</span><span class="node int">Human-approved support actions</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">04</span>The workflow families</h2>
+        <ul>
+          <li><b>Registration &amp; onboarding</b> — webhook intake for 3 participant types, validation, dedup, confirmation emails, teammate invitation records, waitlist, backfill repair.</li>
+          <li><b>Team formation</b> — AI matching on time zone, location, idea alignment, and experience balance; automatic private Slack channel per team with member resolution by email, welcome message, and duplicate-channel prevention.</li>
+          <li><b>Communication</b> — daily brief emails per hackathon day, deadline extensions, voting announcements, feedback forms, testimonial requests, social-share and amplify campaigns — all throttled and delivery-tracked.</li>
+          <li><b>Evaluation</b> — Stage-0 eligibility screening (GitHub repo access and content checks, API info, demo video presence → PASS/FAIL with rejection reasons) and AI video-transcript project summaries so judges review without watching every video.</li>
+          <li><b>Support</b> — the AI Team Support Agent: reads participant emails, verifies participant/team/invitation records, proposes the exact change (leave team, join team, create team), and executes only after an Approve/Decline decision — then notifies everyone affected.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">05</span>Screenshots</h2>
+        <div class="gallery">
+          <figure><a href="../workflows/38-hackathon-registration.png" target="_blank" rel="noopener"><img src="../workflows/38-hackathon-registration.png" alt="n8n workflow: registration automation" loading="lazy"></a><figcaption>Registration — validation, dedup, 3 participant types</figcaption></figure>
+          <figure><a href="../workflows/39-hackathon-team-matching.png" target="_blank" rel="noopener"><img src="../workflows/39-hackathon-team-matching.png" alt="n8n workflow: AI team matching" loading="lazy"></a><figcaption>AI team matching — timezone, idea, experience</figcaption></figure>
+          <figure><a href="../workflows/40-hackathon-team-channels.png" target="_blank" rel="noopener"><img src="../workflows/40-hackathon-team-channels.png" alt="n8n workflow: automatic private Slack team channel creation" loading="lazy"></a><figcaption>Auto-created private Slack team channels</figcaption></figure>
+          <figure><a href="../workflows/41-hackathon-screening.png" target="_blank" rel="noopener"><img src="../workflows/41-hackathon-screening.png" alt="n8n workflow: Stage-0 eligibility screening" loading="lazy"></a><figcaption>Stage-0 eligibility screening — PASS/FAIL verdicts</figcaption></figure>
+          <figure><a href="../workflows/42-hackathon-video-summary.png" target="_blank" rel="noopener"><img src="../workflows/42-hackathon-video-summary.png" alt="n8n workflow: video transcript and AI project summary" loading="lazy"></a><figcaption>Video transcript → AI project summary for judges</figcaption></figure>
+          <figure><a href="../workflows/36-ai-team-support-agent.png" target="_blank" rel="noopener"><img src="../workflows/36-ai-team-support-agent.png" alt="n8n workflow: AI team support agent" loading="lazy"></a><figcaption>AI Team Support Agent — analyze → propose → human approval → execute</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">06</span>AI components</h2>
+        <ul>
+          <li>Team matching balances four dimensions: location, time zone, idea/interest alignment, and experience mix.</li>
+          <li>Eligibility screening generates PASS/FAIL verdicts with explicit rejection reasons written back to the sheet.</li>
+          <li>Video transcripts are AI-summarized into structured project briefs; missing transcripts are flagged for manual review.</li>
+          <li>The support agent parses free-form participant emails into a concrete, verifiable team-change proposal.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">07</span>Integrations</h2>
+        <ul>
+          <li><b>Slack API</b> — user lookup by email, private channel creation, invitations, welcome posts, join tracking.</li>
+          <li><b>GitHub API</b> — repository access validation and content checks for submissions.</li>
+          <li><b>Google Sheets</b> — participant, team, invitation, and submission registries with processing status.</li>
+          <li><b>Gmail</b> — confirmation, brief, reminder, voting, and notification sequences with throttling.</li>
+          <li><b>AWS Bedrock</b> — matching, screening, summarization, and support analysis.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">08</span>Technical challenges</h2>
+        <ul>
+          <li>Team changes touch multiple records at once (participant, both teams, invitations) — the agent verifies the latest state before proposing anything.</li>
+          <li>Slack channel names had to be normalized, deduplicated, and reused when they already existed.</li>
+          <li>Email volume control: throttled sends with per-recipient delivery tracking so failures are never marked sent.</li>
+          <li>Team size limits enforced on every join path — invitation, matching, and support-agent moves alike.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">09</span>Reliability engineering</h2>
+        <ul>
+          <li><b>Human-in-the-loop:</b> no sensitive participant or team change executes without an explicit Approve.</li>
+          <li><b>Idempotency:</b> processed-status flags on registrations and channels prevent duplicate work on re-runs.</li>
+          <li><b>Manual gates:</b> screening and summarization batches run on controlled triggers, throttled per project.</li>
+          <li><b>Audit trail:</b> structured logs and sheet records for every decision, verdict, and email.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">10</span>Business impact</h2>
+        <div class="itiles">
+          <div class="it"><div class="n">25<em>+</em></div><div class="l">Workflows running one event</div></div>
+          <div class="it alt"><div class="n">3</div><div class="l">Registration types, zero manual triage</div></div>
+          <div class="it"><div class="n">100<em>%</em></div><div class="l">Teams get a private Slack channel automatically</div></div>
+          <div class="it alt"><div class="n">0</div><div class="l">Unapproved sensitive changes</div></div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">11</span>Lessons learned</h2>
+        <p>Event ops is a systems problem: dozens of small workflows sharing clean registries beat one giant workflow. And for anything touching people's teams, AI proposes — a human approves. That split kept trust high while removing nearly all the manual work.</p>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">12</span>Future improvements</h2>
+        <ul>
+          <li>Self-serve team-change portal backed by the same support agent.</li>
+          <li>Automatic judging-panel assignment from the AI project summaries.</li>
+          <li>Unified live ops dashboard across all 25+ workflows.</li>
+        </ul>
+      </div>
+
+      <div class="nextcase">
+        <div><div class="l">Next case</div><a href="slack-ai-support.html">Slack AI Support Chatbot →</a></div>
+        <a class="btn ghost" href="../index.html#work">All work</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><div>© <span id="yr">2026</span> · Mustafa Hamdy</div><div>AI Automation Engineer</div></div></footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>
