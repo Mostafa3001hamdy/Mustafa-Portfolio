@@ -272,3 +272,74 @@ footer .heart{color:var(--accent)}
 .shot{aspect-ratio:var(--ar,16/9)}
 .pcard.wide .shot,.pcard:not(.wide) .shot,.mcard .shot{aspect-ratio:var(--ar,16/9)}
 .pcard.wide .shot img,.pcard:not(.wide) .shot img,.mcard .shot img{height:100%;object-fit:contain}
+
+/* =========================================================
+   v3 — hero background, motion, highlights, ticker
+   ========================================================= */
+.hero{position:relative;overflow:hidden;padding:84px 0 0;background:var(--bg-2);isolation:isolate}
+.hero .wrap{padding-bottom:64px}
+.hero-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(circle at 1px 1px,rgba(15,23,42,.10) 1px,transparent 1.5px);background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 65%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 65%,transparent 100%)}
+.hero-bg::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(246,248,251,0) 0%,rgba(246,248,251,.35) 60%,#fff 100%)}
+.hero-bg .glow{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55}
+.hero-bg .g1{width:620px;height:620px;left:-180px;top:-260px;background:radial-gradient(closest-side,rgba(37,99,235,.32),transparent 70%)}
+.hero-bg .g2{width:720px;height:720px;right:-220px;top:-120px;background:radial-gradient(closest-side,rgba(99,102,241,.22),transparent 70%)}
+.hero .sub b{color:var(--ink);font-weight:600}
+.proof{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin:-6px 0 26px;padding:0}
+.proof li{font-size:13.5px;font-weight:600;color:var(--ink-soft);display:inline-flex;align-items:center;gap:7px}
+.proof li::before{content:'';width:16px;height:16px;border-radius:50%;background:var(--ok-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315803d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E") center/10px no-repeat;border:1px solid var(--ok-line);flex:none}
+.hero-visual{transform:perspective(1200px) rotateY(-4deg) rotateX(2deg);transition:transform .5s ease,box-shadow .5s ease}
+.hero-side:hover .hero-visual{transform:perspective(1200px) rotateY(0) rotateX(0);box-shadow:0 34px 80px -30px rgba(29,78,216,.35)}
+/* entrance animation */
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.js .hero .a1,.js .hero .a2,.js .hero .a3,.js .hero .a4,.js .hero .a5{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.js .hero .a2{animation-delay:.08s}.js .hero .a3{animation-delay:.18s}.js .hero .a4{animation-delay:.28s}.js .hero .a5{animation-delay:.36s}
+.js .hero .hero-side{animation-delay:.25s}
+/* ticker */
+.ticker{position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.75);backdrop-filter:blur(6px);overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ticker-track{display:flex;gap:0;width:max-content;animation:tick 48s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track span{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);padding:12px 26px;white-space:nowrap;position:relative;font-weight:500}
+.ticker-track span::after{content:'';position:absolute;right:-3px;top:50%;width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.55;transform:translateY(-50%)}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* nav scrolled */
+.nav.scrolled{box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(15,23,42,.25)}
+/* highlights */
+.value{padding-top:72px}
+.hl{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:900px){.hl{grid-template-columns:1fr}}
+.hlc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px 24px 22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden}
+.hlc::before{content:'';position:absolute;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--accent),#6366f1);opacity:0;transition:opacity .25s}
+.hlc:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--line-2)}
+.hlc:hover::before{opacity:1}
+.hlc .ico{width:42px;height:42px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+.hlc .ico svg{width:22px;height:22px}
+.hlc h3{font-size:18px;font-weight:700;letter-spacing:-.01em}
+.hlc p{font-size:14.5px;color:var(--ink-soft);line-height:1.6;flex:1}
+.hlc p b{color:var(--ink);font-weight:600}
+/* staggered reveal of card grids */
+.js .grid .pcard.reveal,.js .mini .mcard{transition-delay:0s}
+.js .grid .pcard.reveal:nth-child(2n){transition-delay:.08s}
+.js .hl .hlc{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.js .hl.in .hlc{opacity:1;transform:none}
+.js .hl.in .hlc:nth-child(2){transition-delay:.1s}.js .hl.in .hlc:nth-child(3){transition-delay:.2s}
+.js .stackgrid .sg{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
+.js .stackgrid.in .sg{opacity:1;transform:none}
+.js .stackgrid.in .sg:nth-child(2){transition-delay:.06s}.js .stackgrid.in .sg:nth-child(3){transition-delay:.12s}.js .stackgrid.in .sg:nth-child(4){transition-delay:.18s}.js .stackgrid.in .sg:nth-child(5){transition-delay:.24s}
+/* section header accent line */
+.shead h2{position:relative}
+/* buttons micro-interaction */
+.btn{transition:background .2s,border-color .2s,box-shadow .2s,color .2s,transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn.primary{box-shadow:0 1px 2px rgba(29,78,216,.25)}
+/* metrics number glow */
+.metrics .m .n{transition:color .3s}
+@media(prefers-reduced-motion:reduce){
+  .js .hero .a1,.js .hero .a2,.js .hero .a3,.js .hero .a4,.js .hero .a5{animation:none}
+  .ticker-track{animation:none}
+  .hero-visual{transform:none}
+  .js .hl .hlc,.js .stackgrid .sg{opacity:1;transform:none;transition:none}
+}
+@media(max-width:960px){.hero-visual{transform:none}}
