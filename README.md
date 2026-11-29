@@ -13,13 +13,13 @@ A no-build portfolio showcasing production AI systems I've designed and shipped 
 - **25,000+** contacts AI-segmented in HubSpot · **785** verified senior contacts from a 2,000+ company campaign
 
 ## Featured case studies
-1. **FortyGuard Brain** — enterprise RAG knowledge platform (query-planner agent, hybrid retrieval, RBAC)
+1. **Enterprise Brain** — enterprise RAG knowledge platform (query-planner agent, hybrid retrieval, RBAC)
 2. **Opportunity Intelligence Engine** — 14-source discovery → eligibility / capability / scoring agents → CEO decision cards
 3. **AI Outbound & Reply-Intent Engine** — decision-maker selection, multichannel AI outreach, reply classification
-4. **FortyGuardTrust** — trust-asset discovery, scoring, approval and content generation pipeline
+4. **Trust Intelligence** — trust-asset discovery, scoring, approval and content generation pipeline
 5. **AI Social Publishing Engine** — rules-gated Reddit + X publishing with prompt-injection-safe verification
 6. **Jira Delivery Intelligence & Platform Ops** — team syncs to PostgreSQL, backups, error alerting
-7. FortyAgent (in-dashboard agent), Hackathon Ops Platform, Slack AI support, WhatsApp OCR → CRM, LinkedIn engagement, HubSpot AI segmentation
+7. In-dashboard AI agent, Hackathon Ops Platform, Slack AI support, WhatsApp OCR → CRM, LinkedIn engagement, HubSpot AI segmentation
 
 ## Structure
 ```

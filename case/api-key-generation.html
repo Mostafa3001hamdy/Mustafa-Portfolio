@@ -38,7 +38,7 @@
         <a class="btn ghost" href="../Mustafa-Hamdy-CV.pdf" download>Résumé</a>
       </div>
     </div>
-    <div class="hero-shot" style="--fb:#212121"><img src="../workflows/28-api-key-generation.png" alt="n8n workflow: candidate API key generation via webhook and the FortyGuard API"></div>
+    <div class="hero-shot" style="--fb:#212121"><img src="../workflows/28-api-key-generation.png" alt="n8n workflow: candidate API key generation via webhook and the Product API"></div>
   </div>
 </section>
 
@@ -46,7 +46,7 @@
   <div class="wrap">
     <div class="facts">
       <div class="f"><div class="fk">Role</div><div class="fv">Design, build &amp; operate</div></div>
-      <div class="f"><div class="fk">Stack</div><div class="fv">n8n · Gmail · Webhooks · FortyGuard API</div></div>
+      <div class="f"><div class="fk">Stack</div><div class="fv">n8n · Gmail · Webhooks · Product API</div></div>
       <div class="f"><div class="fk">Type</div><div class="fv">Two-phase (sheet-loop + webhook)</div></div>
       <div class="f"><div class="fk">Impact</div><div class="fv">~1,300 candidates processed</div></div>
     </div>
@@ -54,7 +54,7 @@
     <div class="cbody">
       <div class="block">
         <h2><span class="n">01</span>Overview</h2>
-        <p>A provisioning system in two phases: Phase 1 personalizes and sends onboarding emails to candidates from a sheet; Phase 2 waits for the candidate to click an "API access" button, then validates and calls the FortyGuard API to generate and deliver a unique key — with a companion workflow that retries any failed runs.</p>
+        <p>A provisioning system in two phases: Phase 1 personalizes and sends onboarding emails to candidates from a sheet; Phase 2 waits for the candidate to click an "API access" button, then validates and calls the Product API to generate and deliver a unique key — with a companion workflow that retries any failed runs.</p>
       </div>
 
       <div class="block">
@@ -66,11 +66,11 @@
         <h2><span class="n">03</span>Architecture</h2>
         <div class="diagram">
           <div class="legend"><span><i class="i-trig"></i>Trigger</span><span><i class="i-ai"></i>AI</span><span><i class="i-int"></i>Integration</span><span><i class="i-store"></i>Storage</span></div>
-          <div class="arch" role="img" aria-label="Phase 1 sheet-driven loop and schedule triggers send personalized onboarding emails with an API-access button via Gmail and track status in a sheet; Phase 2 webhook on the button click validates the request, calls the FortyGuard provisioning API, and delivers the key email.">
+          <div class="arch" role="img" aria-label="Phase 1 sheet-driven loop and schedule triggers send personalized onboarding emails with an API-access button via Gmail and track status in a sheet; Phase 2 webhook on the button click validates the request, calls the Provisioning API, and delivers the key email.">
             <div class="tier"><div class="tl">Phase 1 triggers</div><div class="tn"><span class="node trig">Sheet-driven loop</span><span class="node trig">Schedule</span></div></div>
             <div class="tier"><div class="tl">Phase 1 outreach</div><div class="tn"><span class="node int">Personalized email (Gmail) with API-access button</span><span class="node store">Sheet status</span></div></div>
             <div class="tier"><div class="tl">Phase 2 trigger</div><div class="tn"><span class="node trig">Webhook (button click)</span></div></div>
-            <div class="tier"><div class="tl">Phase 2 provisioning</div><div class="tn"><span class="node int">Validate request</span><span class="node int">FortyGuard provisioning API</span><span class="node int">Deliver key email</span></div></div>
+            <div class="tier"><div class="tl">Phase 2 provisioning</div><div class="tn"><span class="node int">Validate request</span><span class="node int">Provisioning API</span><span class="node int">Deliver key email</span></div></div>
           </div>
         </div>
       </div>
@@ -78,8 +78,8 @@
       <div class="block">
         <h2><span class="n">04</span>Workflow</h2>
         <div class="diagram">
-          <div class="flow" role="img" aria-label="Two-phase flow: sheet candidates loop into personalized emails with an API button and status set to contacted; when a candidate clicks, a webhook validates and formats the request, calls the FortyGuard API, and delivers the API key and docs.">
-            <span class="node store">Sheet candidates</span><span class="arrow">→</span><span class="node">Loop</span><span class="arrow">→</span><span class="node int">Personalized email + API button</span><span class="arrow">→</span><span class="node store">Status: contacted</span><span class="arrow">→</span><span class="node trig">(candidate clicks) Webhook</span><span class="arrow">→</span><span class="node">Validate/format</span><span class="arrow">→</span><span class="node int">FortyGuard API</span><span class="arrow">→</span><span class="node int">Deliver API key + docs</span>
+          <div class="flow" role="img" aria-label="Two-phase flow: sheet candidates loop into personalized emails with an API button and status set to contacted; when a candidate clicks, a webhook validates and formats the request, calls the Product API, and delivers the API key and docs.">
+            <span class="node store">Sheet candidates</span><span class="arrow">→</span><span class="node">Loop</span><span class="arrow">→</span><span class="node int">Personalized email + API button</span><span class="arrow">→</span><span class="node store">Status: contacted</span><span class="arrow">→</span><span class="node trig">(candidate clicks) Webhook</span><span class="arrow">→</span><span class="node">Validate/format</span><span class="arrow">→</span><span class="node int">Product API</span><span class="arrow">→</span><span class="node int">Deliver API key + docs</span>
           </div>
         </div>
       </div>
@@ -106,7 +106,7 @@
           <li><b>Google Sheets</b> — candidate roster + status.</li>
           <li><b>Gmail</b> — onboarding + key delivery.</li>
           <li><b>Webhooks</b> — API-access button.</li>
-          <li><b>FortyGuard provisioning API</b> — HTTP POST.</li>
+          <li><b>Provisioning API</b> — HTTP POST.</li>
         </ul>
       </div>
 

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>FortyGuardTrust — Trust Asset Intelligence Pipeline — Case Study — Mustafa Hamdy</title>
-<meta name="description" content="Case study: a multi-workflow pipeline that discovers external and internal mentions of FortyGuard, deduplicates and classifies them, scores credibility, routes them through tokenized human approval, and generates marketing-ready content." />
+<title>Trust Asset Intelligence Pipeline — Case Study — Mustafa Hamdy</title>
+<meta name="description" content="Case study: a multi-workflow pipeline that discovers external and internal mentions of the company, deduplicates and classifies them, scores credibility, routes them through tokenized human approval, and generates marketing-ready content." />
 <meta name="theme-color" content="#ffffff" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,8 +31,8 @@
     <a class="back" href="../index.html#work">← All case studies</a>
     <div class="cshero">
       <div class="eyebrow" style="margin-bottom:16px">Case Study <span class="dot">/</span> AI Pipeline · Social Listening · Content</div>
-      <h1>FortyGuardTrust — <em>Trust Asset Intelligence</em></h1>
-      <p class="sub">Ten workflows that find every credible mention of FortyGuard — on the web, on social, in emails, calendars and meeting transcripts — turn it into a scored, approved trust asset, and write the marketing copy.</p>
+      <h1>Trust Intelligence — <em>Trust Asset Pipeline</em></h1>
+      <p class="sub">Ten workflows that find every credible mention of the company — on the web, on social, in emails, calendars and meeting transcripts — turn it into a scored, approved trust asset, and write the marketing copy.</p>
       <div class="actions">
         <a class="btn ghost" href="../index.html#work">More case studies</a>
         <a class="btn ghost" href="../Mustafa-Hamdy-CV.pdf" download>Résumé</a>
@@ -55,7 +55,7 @@
 
       <div class="block">
         <h2><span class="n">01</span>Overview</h2>
-        <p>FortyGuardTrust is a staged pipeline. <b>Discovery</b> runs weekly open-web searches per keyword (Apify), monitors strategic sources, scrapes Instagram / LinkedIn / X mentions, and collects internal Gmail and Calendar items. <b>Conversion</b> reads each URL through Jina Reader or a PDF parser and extracts a raw mention. <b>Duplicate detection</b>, <b>AI classification</b> (is FortyGuard the primary subject? what kind of asset?), and a <b>Trust Score engine</b> run every 15 minutes over the queue. Assets above threshold go to a tokenized approval email; approved assets feed an <b>AI content generation</b> engine and the website feed.</p>
+        <p>Trust Intelligence is a staged pipeline. <b>Discovery</b> runs weekly open-web searches per keyword (Apify), monitors strategic sources, scrapes Instagram / LinkedIn / X mentions, and collects internal Gmail and Calendar items. <b>Conversion</b> reads each URL through Jina Reader or a PDF parser and extracts a raw mention. <b>Duplicate detection</b>, <b>AI classification</b> (is the company the primary subject? what kind of asset?), and a <b>Trust Score engine</b> run every 15 minutes over the queue. Assets above threshold go to a tokenized approval email; approved assets feed an <b>AI content generation</b> engine and the website feed.</p>
       </div>
       <div class="block">
         <h2><span class="n">02</span>Business problem</h2>
@@ -68,7 +68,7 @@
           <div class="arch" role="img" aria-label="Discovery sources feed conversion and dedup; AI pre-check, classification and trust scoring judge each mention; approval emails with tokens gate publication; approved assets drive content generation and the website feed.">
             <div class="tier"><div class="tl">Discover</div><div class="tn"><span class="node trig">Weekly keyword search (Apify)</span><span class="node trig">Strategic source monitor (30 min)</span><span class="node trig">Social scrapers: IG · LinkedIn · X</span><span class="node trig">Internal: Gmail + Calendar (nightly)</span><span class="node trig">Read.AI transcripts (webhook)</span></div></div>
             <div class="tier"><div class="tl">Convert</div><div class="tn"><span class="node int">Jina Reader / PDF download</span><span class="node ai">Information extractor</span><span class="node store">raw_mentions sheet</span><span class="node int">Duplicate detection engine</span></div></div>
-            <div class="tier"><div class="tl">Judge</div><div class="tn"><span class="node ai">Pre-check: mentions FortyGuard?</span><span class="node ai">Classification engine</span><span class="node ai">Trust Score engine</span><span class="node ai">Quote extraction (email · calendar · meeting)</span></div></div>
+            <div class="tier"><div class="tl">Judge</div><div class="tn"><span class="node ai">Pre-check: mentions the company?</span><span class="node ai">Classification engine</span><span class="node ai">Trust Score engine</span><span class="node ai">Quote extraction (email · calendar · meeting)</span></div></div>
             <div class="tier"><div class="tl">Approve &amp; publish</div><div class="tn"><span class="node int">Daily approval email, tokenized links</span><span class="node trig">Approval webhook</span><span class="node ai">Content generation engine</span><span class="node store">Master + content queue</span><span class="node int">Website feed</span></div></div>
           </div>
         </div>
@@ -92,8 +92,8 @@
       <div class="block">
         <h2><span class="n">06</span>AI components</h2>
         <ul>
-          <li><b>Pre-check agents</b> cheaply answer “does this actually mention FortyGuard / contain credible recognition?” before any expensive extraction.</li>
-          <li><b>Classification engine</b> decides whether FortyGuard is the primary subject and what asset type the mention is.</li>
+          <li><b>Pre-check agents</b> cheaply answer “does this actually mention the company / contain credible recognition?” before any expensive extraction.</li>
+          <li><b>Classification engine</b> decides whether the company is the primary subject and what asset type the mention is.</li>
           <li><b>Trust Score engine</b> evaluates credibility, importance and usefulness and returns a transparent score with reasoning — it never reclassifies or re-deduplicates.</li>
           <li><b>Quote / trust-asset extraction</b> for emails, calendar events and meeting transcripts: exact quotes only, speaker and organization attribution, no fabrication.</li>
           <li><b>Content generation engine</b> transforms an approved asset into concise, accurate marketing copy.</li>

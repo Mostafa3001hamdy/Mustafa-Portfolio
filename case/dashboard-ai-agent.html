@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>FortyAgent — In-Dashboard AI Agent — Case Study — Mustafa Hamdy</title>
-<meta name="description" content="Case study: FortyAgent — a production agentic AI assistant embedded in the FortyGuard dashboard. Chat request → intent interpretation → tool selection → heatmap creation." />
+<title>In-Dashboard AI Agent — Case Study — Mustafa Hamdy</title>
+<meta name="description" content="Case study: A production agentic AI assistant embedded in the product dashboard. Chat request → intent interpretation → tool selection → heatmap creation." />
 <meta name="theme-color" content="#ffffff" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,14 +31,14 @@
     <a class="back" href="../index.html#work">← All case studies</a>
     <div class="cshero">
       <div class="eyebrow" style="margin-bottom:16px">Case Study <span class="dot">/</span> Agentic AI · Product Feature</div>
-      <h1>FortyAgent — <em>In-Dashboard AI Agent</em></h1>
+      <h1>In-Dashboard <em>AI Agent</em></h1>
       <p class="sub">Users describe the heatmap they need in plain language inside the dashboard chat. The agent interprets the request, selects the right tool, creates the heatmap, and attaches it to their account — no manual configuration.</p>
       <div class="actions">
         <a class="btn ghost" href="../index.html#work">More case studies</a>
         <a class="btn ghost" href="../Mustafa-Hamdy-CV.pdf" download>Résumé</a>
       </div>
     </div>
-    <div class="hero-shot" style="--fb:#212121"><img src="../workflows/35-fortyagent-heatmap.png" alt="n8n workflow: FortyAgent main agent with create_heatmap tool"></div>
+    <div class="hero-shot" style="--fb:#212121"><img src="../workflows/35-dashboard-ai-agent.png" alt="n8n workflow: in-dashboard AI agent main agent with create_heatmap tool"></div>
   </div>
 </section>
 
@@ -46,7 +46,7 @@
   <div class="wrap">
     <div class="facts">
       <div class="f"><div class="fk">Role</div><div class="fv">Design, build &amp; operate</div></div>
-      <div class="f"><div class="fk">Stack</div><div class="fv">n8n · AWS Bedrock · Tool Calling · FortyGuard API</div></div>
+      <div class="f"><div class="fk">Stack</div><div class="fv">n8n · AWS Bedrock · Tool Calling · Product API</div></div>
       <div class="f"><div class="fk">Type</div><div class="fv">Agentic AI (chat webhook, two workflows)</div></div>
       <div class="f"><div class="fk">Impact</div><div class="fv">Heatmaps from natural language · live in production</div></div>
     </div>
@@ -54,7 +54,7 @@
     <div class="cbody">
       <div class="block">
         <h2><span class="n">01</span>Overview</h2>
-        <p>FortyAgent is a production AI agent embedded in the FortyGuard product dashboard. It receives natural-language requests from a chat UI, understands what the user wants, and executes real dashboard actions. Its flagship action is heatmap creation: the agent prepares the parameters, calls the heatmap creation workflow, monitors its status, and returns the finished map to the requesting user's account.</p>
+        <p>The in-dashboard agent is a production AI agent embedded in the product dashboard. It receives natural-language requests from a chat UI, understands what the user wants, and executes real dashboard actions. Its flagship action is heatmap creation: the agent prepares the parameters, calls the heatmap creation workflow, monitors its status, and returns the finished map to the requesting user's account.</p>
       </div>
 
       <div class="block">
@@ -87,7 +87,7 @@
       <div class="block">
         <h2><span class="n">05</span>Screenshots</h2>
         <div class="gallery solo">
-          <figure><a href="../workflows/35-fortyagent-heatmap.png" target="_blank" rel="noopener"><img src="../workflows/35-fortyagent-heatmap.png" alt="n8n workflow: FortyAgent main workflow" loading="lazy"></a><figcaption>FortyAgent — main agent workflow with create_heatmap tool</figcaption></figure>
+          <figure><a href="../workflows/35-dashboard-ai-agent.png" target="_blank" rel="noopener"><img src="../workflows/35-dashboard-ai-agent.png" alt="n8n workflow: in-dashboard AI agent main workflow" loading="lazy"></a><figcaption>In-dashboard agent — main workflow with create_heatmap tool</figcaption></figure>
         </div>
       </div>
 
@@ -104,7 +104,7 @@
         <h2><span class="n">07</span>Integrations</h2>
         <ul>
           <li><b>Dashboard Chat UI</b> — inbound requests and final responses over webhook.</li>
-          <li><b>FortyGuard Heatmap API</b> — heatmap creation, status polling, result retrieval.</li>
+          <li><b>Heatmap API</b> — heatmap creation, status polling, result retrieval.</li>
           <li><b>n8n sub-workflow architecture</b> — main agent workflow + dedicated tool workflow.</li>
         </ul>
       </div>

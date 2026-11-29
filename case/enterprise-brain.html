@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>FortyGuard Brain — Enterprise RAG Knowledge Platform — Case Study — Mustafa Hamdy</title>
-<meta name="description" content="Case study: FortyGuard Brain — an RBAC-aware enterprise RAG platform. Multi-source ingestion (Gmail, Drive, meetings, Brevo, Jira) → AI knowledge extraction → PostgreSQL + pgvector hybrid retrieval → query-planner agent → grounded answers." />
+<title>Enterprise Brain — RAG Knowledge Platform — Case Study — Mustafa Hamdy</title>
+<meta name="description" content="Case study: Enterprise Brain — an RBAC-aware RAG platform. Multi-source ingestion (Gmail, Drive, meetings, Brevo, Jira) → AI knowledge extraction → PostgreSQL + pgvector hybrid retrieval → query-planner agent → grounded answers." />
 <meta name="theme-color" content="#ffffff" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,14 +31,14 @@
     <a class="back" href="../index.html#work">← All case studies</a>
     <div class="cshero">
       <div class="eyebrow" style="margin-bottom:16px">Case Study <span class="dot">/</span> RAG · Agentic AI · Knowledge Platform</div>
-      <h1>FortyGuard Brain — <em>Enterprise RAG Knowledge Platform</em></h1>
-      <p class="sub">A company-wide memory for FortyGuard: every relevant email, client document, meeting transcript, newsletter, and Jira task is extracted into structured knowledge, embedded, access-controlled, and made answerable through one chat endpoint that plans its own retrieval.</p>
+      <h1>Enterprise Brain — <em>RAG Knowledge Platform</em></h1>
+      <p class="sub">A company-wide memory: every relevant email, client document, meeting transcript, newsletter, and Jira task is extracted into structured knowledge, embedded, access-controlled, and made answerable through one chat endpoint that plans its own retrieval.</p>
       <div class="actions">
         <a class="btn ghost" href="../index.html#work">More case studies</a>
         <a class="btn ghost" href="../Mustafa-Hamdy-CV.pdf" download>Résumé</a>
       </div>
     </div>
-    <div class="hero-shot" style="--fb:#1b1b1b"><img src="../workflows/50-brain-main-chat-agent.png" alt="n8n workflow: FortyGuard Brain main chat agent with query planner, structured SQL, knowledge and document retrieval, and answer composition"></div>
+    <div class="hero-shot" style="--fb:#1b1b1b"><img src="../workflows/50-brain-main-chat-agent.png" alt="n8n workflow: Enterprise Brain main chat agent with query planner, structured SQL, knowledge and document retrieval, and answer composition"></div>
   </div>
 </section>
 
@@ -55,7 +55,7 @@
 
       <div class="block">
         <h2><span class="n">01</span>Overview</h2>
-        <p>FortyGuard Brain is an internal knowledge platform built as a family of n8n workflows on top of PostgreSQL. Ingestion workflows continuously turn raw company data into <b>knowledge items</b> (decisions, updates, blockers, requirements, client context) and <b>documents</b> (full text, chunked and embedded). A main chat agent answers questions by planning which retrieval path to use — structured SQL over the knowledge schema, full-text search over knowledge items, or hybrid vector + FTS search over document chunks — then fuses the evidence and composes a grounded answer with citations and resource links.</p>
+        <p>Enterprise Brain is an internal knowledge platform built as a family of n8n workflows on top of PostgreSQL. Ingestion workflows continuously turn raw company data into <b>knowledge items</b> (decisions, updates, blockers, requirements, client context) and <b>documents</b> (full text, chunked and embedded). A main chat agent answers questions by planning which retrieval path to use — structured SQL over the knowledge schema, full-text search over knowledge items, or hybrid vector + FTS search over document chunks — then fuses the evidence and composes a grounded answer with citations and resource links.</p>
         <p>Access control is built in from the first byte: an AI classifier labels every item for sensitivity, client, and secrets; policies attach allowed groups and users; and a tokenized request → approval → grant flow lets employees ask for access to restricted knowledge without a human touching the database.</p>
       </div>
       <div class="block">
