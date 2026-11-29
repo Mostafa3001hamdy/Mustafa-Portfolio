@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Opportunity Intelligence Engine — GTM Pipeline — Case Study — Mustafa Hamdy</title>
+<meta name="description" content="Case study: a GTM opportunity intelligence engine — daily discovery across 14 public-sector and open-web sources, AI eligibility and capability matching, commercial scoring, auto-generated CEO decision cards, approval webhooks, and weekly executive summaries." />
+<meta name="theme-color" content="#0b0a09" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=JetBrains+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#body">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Mustafa Hamdy<span class="dot">.</span></a>
+    <ul>
+      <li class="hide-sm"><a class="link" href="../index.html#work">Work</a></li>
+      <li class="hide-sm"><a class="link" href="../index.html#contact">Contact</a></li>
+      <li><a class="btn sm primary" href="../Mustafa-Hamdy-CV.pdf" download>Résumé</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="body">
+<section class="cstop">
+  <div class="wrap">
+    <a class="back" href="../index.html#work">← All work</a>
+    <div class="cshero">
+      <div class="eyebrow" style="margin-bottom:16px">Case Study <span class="dot">/</span> GTM Engineering · Multi-Agent · Decision Automation</div>
+      <h1>Opportunity Intelligence Engine — <em>from 14 sources to a CEO decision card</em></h1>
+      <p class="sub">Every morning the engine scans SAM.gov, Grants.gov, SBIR, ARPA-E, the Federal Register, EU / World Bank / UNDP tenders, state bids, and the open web; three AI agents decide if FortyGuard is eligible, capable, and should pursue — and the CEO receives a one-page decision card with approve / reject links.</p>
+      <div class="actions">
+        <a class="btn ghost" href="../index.html#work">More case studies</a>
+        <a class="btn ghost" href="../Mustafa-Hamdy-CV.pdf" download>Résumé</a>
+      </div>
+    </div>
+    <div class="hero-shot"><img src="../workflows/51-bd-eligibility-capability.png" alt="n8n workflow: eligibility passport and capability matching agents over discovered opportunities"></div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="facts">
+      <div class="f"><div class="fk">Role</div><div class="fv">Architecture, build &amp; operation</div></div>
+      <div class="f"><div class="fk">Stack</div><div class="fv">n8n · SAM.gov API · Simpler Grants API · Apify · Claude Haiku 4.5 + Opus 4.6 · Google Sheets / Docs / Drive · Gmail · Webhooks</div></div>
+      <div class="f"><div class="fk">Type</div><div class="fv">GTM pipeline · 20+ workflows</div></div>
+      <div class="f"><div class="fk">Impact</div><div class="fv">14 sources · bid / no-bid decisions · weekly executive summary</div></div>
+    </div>
+
+    <div class="cbody">
+
+      <div class="block">
+        <h2><span class="n">01</span>Overview</h2>
+        <p>A business-development pipeline that behaves like a disciplined analyst team. <b>Discovery</b> workflows (one per source) normalize opportunities, detect changes, and write them to a shared registry. <b>Evaluation</b> workflows run an Eligibility agent against a company “passport” and a Capability-match agent against the technical context. <b>Qualification</b> applies hard gates, then a Commercial Scoring agent produces a 0–100 score and a pursuit route. Winners become <b>decision cards</b> (Google Docs template → PDF) emailed to the CEO with approve / reject webhooks, flow into an opportunity master, and roll up into a Friday executive summary.</p>
+      </div>
+      <div class="block">
+        <h2><span class="n">02</span>Business problem</h2>
+        <p>Public-sector and grant opportunities are scattered across a dozen portals with different formats, deadlines, and eligibility rules. Manually checking them was slow, inconsistent, and biased toward whichever portal someone remembered to open. Leadership needed a steady stream of <b>pre-qualified</b> opportunities with a clear recommendation — not a raw list.</p>
+      </div>
+      <div class="block">
+        <h2><span class="n">03</span>Architecture</h2>
+        <div class="diagram">
+          <div class="legend"><span><i class="i-trig"></i>Trigger</span><span><i class="i-ai"></i>AI</span><span><i class="i-int"></i>Integration</span><span><i class="i-store"></i>Storage</span></div>
+          <div class="arch" role="img" aria-label="Fourteen discovery workflows feed a normalized registry; eligibility, capability and scoring agents evaluate each opportunity; decision cards with approval webhooks go to the CEO and roll up to a weekly executive summary.">
+            <div class="tier"><div class="tl">Discovery (daily)</div><div class="tn"><span class="node trig">SAM.gov API</span><span class="node trig">Simpler Grants / Grants.gov</span><span class="node trig">SBIR</span><span class="node trig">ARPA-E</span><span class="node trig">Federal Register</span><span class="node trig">Procurement forecasts</span><span class="node trig">Army xTech</span><span class="node trig">US state &amp; local (SLED)</span><span class="node trig">World Bank</span><span class="node trig">UNDP</span><span class="node trig">TED EU</span><span class="node trig">CAKE climate funding</span><span class="node trig">RFP RSS feeds</span><span class="node trig">Open web (Apify)</span></div></div>
+            <div class="tier"><div class="tl">Normalize</div><div class="tn"><span class="node int">Search-window builder</span><span class="node int">Normalize + pre-filter</span><span class="node int">New vs changed detection</span><span class="node store">Discovery registry (Sheets)</span><span class="node int">Evidence extraction (HTML / PDF / DOCX)</span></div></div>
+            <div class="tier"><div class="tl">Evaluate</div><div class="tn"><span class="node ai">Eligibility agent vs company passport</span><span class="node ai">Capability-match agent vs technical context</span><span class="node int">Qualification gates</span><span class="node ai">Commercial scoring agent (0–100)</span><span class="node store">Scoring &amp; pursuit route</span></div></div>
+            <div class="tier"><div class="tl">Decide</div><div class="tn"><span class="node ai">CEO decision summary</span><span class="node int">Decision card: Docs template → PDF</span><span class="node int">Alert email + approve / reject webhooks</span><span class="node store">Opportunity master</span><span class="node int">Weekly executive summary</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="block">
+        <h2><span class="n">04</span>Workflow — one opportunity's journey</h2>
+        <div class="diagram">
+          <div class="flow" role="img" aria-label="Scheduled search, normalization, change detection, evidence fetch, eligibility and capability agents, qualification gates, commercial scoring, decision card generation, approval email, master sync, weekly summary.">
+            <span class="node trig">08:20 SAM.gov search</span><span class="arrow">→</span><span class="node int">Normalize</span><span class="arrow">→</span><span class="node int">New or changed?</span><span class="arrow">→</span><span class="node store">Registry</span><span class="arrow">→</span><span class="node int">Fetch evidence</span><span class="arrow">→</span><span class="node ai">Eligibility agent</span><span class="arrow">→</span><span class="node ai">Capability agent</span><span class="arrow">→</span><span class="node int">Gates</span><span class="arrow">→</span><span class="node ai">Commercial score</span><span class="arrow">→</span><span class="node ai">CEO summary</span><span class="arrow">→</span><span class="node int">Decision card PDF</span><span class="arrow">→</span><span class="node int">Email + webhooks</span><span class="arrow">→</span><span class="node store">Master</span><span class="arrow">→</span><span class="node int">Friday summary</span>
+          </div>
+        </div>
+      </div>
+      <div class="block">
+        <h2><span class="n">05</span>Screenshots</h2>
+        <div class="gallery">
+          <figure><a href="../workflows/51-bd-eligibility-capability.png" target="_blank" rel="noopener"><img src="../workflows/51-bd-eligibility-capability.png" alt="n8n workflow: eligibility and capability matching" loading="lazy"></a><figcaption>Eligibility passport + capability match agents (Haiku 4.5 / Opus 4.6) with evidence fetching</figcaption></figure>
+          <figure><a href="../workflows/52-bd-samgov-discovery.png" target="_blank" rel="noopener"><img src="../workflows/52-bd-samgov-discovery.png" alt="n8n workflow: SAM.gov discovery" loading="lazy"></a><figcaption>SAM.gov discovery — search window, normalize, filter, change detection, evidence inspection</figcaption></figure>
+          <figure><a href="../workflows/65-bd-grants-discovery.png" target="_blank" rel="noopener"><img src="../workflows/65-bd-grants-discovery.png" alt="n8n workflow: Simpler Grants discovery" loading="lazy"></a><figcaption>Simpler Grants / Grants.gov discovery with asset fetching and registry updates</figcaption></figure>
+          <figure><a href="../workflows/64-bd-qualification-enrichment.png" target="_blank" rel="noopener"><img src="../workflows/64-bd-qualification-enrichment.png" alt="n8n workflow: BD qualification and enrichment" loading="lazy"></a><figcaption>Open-web qualification → extraction → scoring agents with dedupe against master</figcaption></figure>
+          <figure><a href="../workflows/61-bd-decision-cards.png" target="_blank" rel="noopener"><img src="../workflows/61-bd-decision-cards.png" alt="n8n workflow: opportunity decision cards" loading="lazy"></a><figcaption>Decision cards — CEO summary agent → Docs template → PDF → scoring record</figcaption></figure>
+          <figure><a href="../workflows/68-playwright-submission.png" target="_blank" rel="noopener"><img src="../workflows/68-playwright-submission.png" alt="n8n workflow: Playwright application submission" loading="lazy"></a><figcaption>Application submission — browser inspection, semantic field matching, human input, submit</figcaption></figure>
+        </div>
+      </div>
+      <div class="block">
+        <h2><span class="n">06</span>AI components</h2>
+        <ul>
+          <li><b>Eligibility agent</b> (Claude Haiku 4.5): checks only <i>explicit</i> applicant conditions against the FortyGuard eligibility passport — no inference, no invention.</li>
+          <li><b>Capability-match agent</b>: a practical screen of whether FortyGuard's temperature intelligence has a meaningful role; outputs role type, confidence, and reasoning.</li>
+          <li><b>Commercial scoring agent</b> (Claude Opus 4.6): combines eligibility, capability, qualification result and a scoring framework into a 0–100 score and bid / no-bid route — explicitly designed <i>not</i> to push ordinary research back to a human.</li>
+          <li><b>CEO decision analyst</b>: closed-book transformation of structured intelligence into a concise brief; the supplied input is the only source of truth.</li>
+          <li><b>Open-web qualification / extraction / scoring agents</b> for prospects, partners, and contacts discovered via Apify search.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2><span class="n">07</span>Integrations</h2>
+        <ul>
+          <li><b>SAM.gov v2 Opportunities API</b> and <b>Simpler Grants API</b> with full-record fetches and attachment download.</li>
+          <li><b>Apify</b> actors for open-web and page-content retrieval; a backend <b>evidence service</b> for HTML / PDF / DOCX extraction.</li>
+          <li><b>Google Sheets</b> as the operational registry (discovery, scoring, master, alerts) with Sheets triggers chaining stages.</li>
+          <li><b>Google Docs / Drive</b> for templated decision cards exported to PDF; <b>Gmail</b> for alerts and the weekly executive summary.</li>
+          <li><b>Playwright browser service</b>: inspects application forms, matches reusable company answers semantically, requests missing inputs by email, stages files, and submits.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2><span class="n">08</span>Technical challenges</h2>
+        <ul>
+          <li>Fourteen sources, fourteen schemas: a per-source normalizer emits one canonical record with deterministic keys so downstream agents never see source-specific quirks.</li>
+          <li>Change detection without noise: field-level comparison marks an opportunity as changed only when deadline, amount, or description materially differ.</li>
+          <li>Agent discipline: every prompt forbids assumptions, requires structured JSON, and returns confidence and reasoning so humans can audit a no-bid.</li>
+          <li>Cost: Haiku handles the high-volume eligibility / capability pass; Opus is reserved for scoring and CEO summaries.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2><span class="n">09</span>Reliability engineering</h2>
+        <ul>
+          <li>Stage chaining via Sheets triggers and schedules keeps each workflow small and independently re-runnable.</li>
+          <li>Last-success timestamps per source; a failed source never blocks the others.</li>
+          <li>Approve / reject webhooks are tokenized and idempotent — a second click cannot double-apply a decision.</li>
+          <li>Opportunity master sync enforces operational defaults so downstream outreach always has owner, status, and next action.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2><span class="n">10</span>Business impact</h2>
+        <div class="itiles">
+          <div class="it"><div class="n">14</div><div class="l">Sources monitored daily</div></div>
+          <div class="it alt"><div class="n">3</div><div class="l">AI agents per opportunity</div></div>
+          <div class="it"><div class="n">1<em> page</em></div><div class="l">CEO decision card per qualified lead</div></div>
+          <div class="it alt"><div class="n">Weekly</div><div class="l">Executive summary, automated</div></div>
+        </div>
+      </div>
+      <div class="block">
+        <h2><span class="n">11</span>Lessons learned</h2>
+        <p>Separating <i>discovery</i>, <i>evaluation</i>, and <i>decision</i> into independent workflows was the key design choice: sources can be added in an afternoon, prompts can be tuned without touching ingestion, and the CEO's inbox only ever sees the top of the funnel.</p>
+      </div>
+      <div class="block">
+        <h2><span class="n">12</span>Future improvements</h2>
+        <ul>
+          <li>Historical win / loss feedback into the scoring prompt.</li>
+          <li>Vector search over past proposals to pre-draft responses.</li>
+          <li>Dashboard view over the opportunity master.</li>
+        </ul>
+      </div>
+      <div class="nextcase">
+        <div><div class="l">Next case</div><a href="ai-outbound-engine.html">AI Outbound &amp; Reply-Intent Engine →</a></div>
+        <a class="btn ghost" href="../index.html#work">All work</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><div>© <span id="yr">2026</span> · Mustafa Hamdy</div><div>Senior AI Automation Engineer · GTM Engineer</div></div></footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>

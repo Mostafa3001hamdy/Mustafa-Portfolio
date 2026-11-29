@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jira Delivery Intelligence & Platform Ops — Case Study — Mustafa Hamdy</title>
+<meta name="description" content="Case study: per-team Jira to PostgreSQL syncs with quarter-plan relationships and Drive evidence ingestion, weekly sprint emails, AI support-issue routing, daily n8n backups and a global error workflow." />
+<meta name="theme-color" content="#0b0a09" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=JetBrains+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#body">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Mustafa Hamdy<span class="dot">.</span></a>
+    <ul>
+      <li class="hide-sm"><a class="link" href="../index.html#work">Work</a></li>
+      <li class="hide-sm"><a class="link" href="../index.html#contact">Contact</a></li>
+      <li><a class="btn sm primary" href="../Mustafa-Hamdy-CV.pdf" download>Résumé</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="body">
+<section class="cstop">
+  <div class="wrap">
+    <a class="back" href="../index.html#work">← All work</a>
+    <div class="cshero">
+      <div class="eyebrow" style="margin-bottom:16px">Case Study <span class="dot">/</span> Internal Ops · Data Pipelines · Reliability</div>
+      <h1>Jira Delivery Intelligence &amp; <em>Platform Ops</em></h1>
+      <p class="sub">The operational backbone: Jira tasks for five team streams synced into PostgreSQL every three hours with quarter-plan relationships and evidence files, support emails triaged by AI, every workflow backed up nightly, and every failure emailed — the unglamorous systems that let 300+ workflows run unattended.</p>
+      <div class="actions">
+        <a class="btn ghost" href="../index.html#work">More case studies</a>
+        <a class="btn ghost" href="../Mustafa-Hamdy-CV.pdf" download>Résumé</a>
+      </div>
+    </div>
+    <div class="hero-shot"><img src="../workflows/58-jira-ml-team-sync.png" alt="n8n workflow: ML team Jira sync with normalization, planning inheritance, PostgreSQL upserts and Drive evidence ingestion"></div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="facts">
+      <div class="f"><div class="fk">Role</div><div class="fv">Architecture, build &amp; operation</div></div>
+      <div class="f"><div class="fk">Stack</div><div class="fv">n8n · Jira REST API · PostgreSQL · Google Drive API · Gmail · n8n API · n8n Data Tables · AWS Bedrock</div></div>
+      <div class="f"><div class="fk">Type</div><div class="fv">Internal platform · 12+ workflows</div></div>
+      <div class="f"><div class="fk">Impact</div><div class="fv">5 team streams synced every 3h · nightly backups · global error alerts</div></div>
+    </div>
+
+    <div class="cbody">
+
+      <div class="block">
+        <h2><span class="n">01</span>Overview</h2>
+        <p>Five Jira sync workflows (ML, Product full-time, Product interns, Software full-time, Software interns) pull projects, issues and field definitions through the Jira REST API, flatten pages, normalize issues, apply <b>sub-task planning inheritance</b>, resolve relationships to quarter-plan objectives / activities / milestones (synced by three companion workflows), and upsert into PostgreSQL. Evidence links on tasks are resolved through the Drive API — Docs, Sheets and Slides exported, binaries downloaded — and queued for ingestion into the Brain knowledge platform. Around it sit the platform services: AI support-issue classification and routing, a nightly backup of every workflow to Google Drive, a global error workflow, and weekly sprint-update emails.</p>
+      </div>
+      <div class="block">
+        <h2><span class="n">02</span>Business problem</h2>
+        <p>Leadership wanted one queryable picture of delivery across teams and quarters, tied to the evidence behind each task — without asking engineers to change how they use Jira. And a platform of hundreds of workflows needs backups, alerting and triage to be trusted.</p>
+      </div>
+      <div class="block">
+        <h2><span class="n">03</span>Architecture</h2>
+        <div class="diagram">
+          <div class="legend"><span><i class="i-trig"></i>Trigger</span><span><i class="i-ai"></i>AI</span><span><i class="i-int"></i>Integration</span><span><i class="i-store"></i>Storage</span></div>
+          <div class="arch" role="img" aria-label="Per-team schedules sync Jira into PostgreSQL with quarter-plan relationships; evidence files are exported from Drive and queued for ingestion; support emails are AI-classified and routed; nightly backups and a global error workflow protect the platform.">
+            <div class="tier"><div class="tl">Jira sync (3h)</div><div class="tn"><span class="node trig">Schedule per team</span><span class="node int">Projects · issues (JQL) · fields</span><span class="node int">Flatten + normalize</span><span class="node int">Sub-task planning inheritance</span><span class="node store">Quarter plan: objectives · activities · milestones</span><span class="node store">PostgreSQL upserts</span></div></div>
+            <div class="tier"><div class="tl">Evidence</div><div class="tn"><span class="node int">Resolve Drive links / folders</span><span class="node int">Export Docs · Sheets · Slides</span><span class="node int">Download binaries</span><span class="node int">Queue Brain ingestion</span></div></div>
+            <div class="tier"><div class="tl">Platform ops</div><div class="tn"><span class="node trig">Gmail support trigger</span><span class="node ai">Support issue classification</span><span class="node store">n8n Data Table dedup</span><span class="node int">Route to owner</span><span class="node trig">02:00 nightly</span><span class="node int">n8n API → all workflows → Drive</span><span class="node trig">Error trigger</span><span class="node int">Alert email</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="block">
+        <h2><span class="n">04</span>Workflow — team sync</h2>
+        <div class="diagram">
+          <div class="flow" role="img" aria-label="Scheduled sync pulls Jira, flattens and normalizes, inherits planning from parents, resolves quarter-plan relationships, upserts to PostgreSQL, resolves evidence files, exports and queues ingestion.">
+            <span class="node trig">3h schedule</span><span class="arrow">→</span><span class="node int">Jira projects + JQL</span><span class="arrow">→</span><span class="node int">Flatten pages</span><span class="arrow">→</span><span class="node int">Normalize</span><span class="arrow">→</span><span class="node int">Inherit planning</span><span class="arrow">→</span><span class="node store">Lookups</span><span class="arrow">→</span><span class="node int">Resolve quarter plan</span><span class="arrow">→</span><span class="node store">Upsert tasks</span><span class="arrow">→</span><span class="node int">Resolve evidence</span><span class="arrow">→</span><span class="node int">Export / download</span><span class="arrow">→</span><span class="node int">Queue ingestion</span>
+          </div>
+        </div>
+      </div>
+      <div class="block">
+        <h2><span class="n">05</span>Screenshots</h2>
+        <div class="gallery">
+          <figure><a href="../workflows/58-jira-ml-team-sync.png" target="_blank" rel="noopener"><img src="../workflows/58-jira-ml-team-sync.png" alt="n8n workflow: ML team Jira sync" loading="lazy"></a><figcaption>ML team Jira sync — 62 nodes: normalization, planning inheritance, PostgreSQL, Drive evidence</figcaption></figure>
+          <figure><a href="../workflows/67-support-classification.png" target="_blank" rel="noopener"><img src="../workflows/67-support-classification.png" alt="n8n workflow: AI support issue classification and routing" loading="lazy"></a><figcaption>AI support issue classification &amp;amp; routing with Data Table dedup</figcaption></figure>
+          <figure><a href="../workflows/69-n8n-backup.png" target="_blank" rel="noopener"><img src="../workflows/69-n8n-backup.png" alt="n8n workflow: daily backup to Google Drive" loading="lazy"></a><figcaption>Daily backup of all workflows to Google Drive via the n8n API, in batches</figcaption></figure>
+        </div>
+      </div>
+      <div class="block">
+        <h2><span class="n">06</span>AI components</h2>
+        <ul>
+          <li><b>Support issue agent</b> (GPT-OSS-20B via Bedrock): decides whether an email is a genuine support request, classifies category, affected service and priority, and recommends an owner — structured output, deduplicated via n8n Data Tables.</li>
+          <li>Executive briefing and drift-detection reports (see the Jira Sprint Intelligence case) consume the same synced data.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2><span class="n">07</span>Integrations</h2>
+        <ul>
+          <li><b>Jira REST API v3</b>: project search, JQL search with paging, field definitions for custom-field resolution.</li>
+          <li><b>Google Drive API</b>: metadata, folder children, export for Google-native formats, binary download.</li>
+          <li><b>n8n API</b> for self-backup; <b>Gmail</b> for alerts, routing and weekly sprint updates.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2><span class="n">08</span>Technical challenges</h2>
+        <ul>
+          <li>Resolving custom fields by definition rather than hard-coded IDs so team projects can differ.</li>
+          <li>Planning inheritance: sub-tasks inherit quarter / activity context from parents before relationships are resolved.</li>
+          <li>Evidence links in many shapes (file, folder, shared drive) normalized to canonical Drive IDs.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2><span class="n">09</span>Reliability engineering</h2>
+        <ul>
+          <li>Every sync is a full upsert — safe to re-run, no partial state.</li>
+          <li>Nightly backups in daily folders, uploaded in batches with pauses to respect Drive limits.</li>
+          <li>A single error-trigger workflow builds a readable email for any failed execution across the instance.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2><span class="n">10</span>Business impact</h2>
+        <div class="itiles">
+          <div class="it"><div class="n">5</div><div class="l">Team streams in one database</div></div>
+          <div class="it alt"><div class="n">3<em>h</em></div><div class="l">Sync cadence</div></div>
+          <div class="it"><div class="n">Nightly</div><div class="l">Full workflow backups</div></div>
+          <div class="it alt"><div class="n">100<em>%</em></div><div class="l">Failures alerted</div></div>
+        </div>
+      </div>
+      <div class="block">
+        <h2><span class="n">11</span>Lessons learned</h2>
+        <p>Boring infrastructure is what makes ambitious AI work possible. Clean synced data, backups and alerting took a fraction of the effort of the agents — and are what let everything else run unattended.</p>
+      </div>
+      <div class="block">
+        <h2><span class="n">12</span>Future improvements</h2>
+        <ul>
+          <li>Delta syncs via Jira webhooks.</li>
+          <li>Backup diffing and restore tooling.</li>
+          <li>Support-issue SLA tracking.</li>
+        </ul>
+      </div>
+      <div class="nextcase">
+        <div><div class="l">Next case</div><a href="fortyguard-brain.html">FortyGuard Brain →</a></div>
+        <a class="btn ghost" href="../index.html#work">All work</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><div>© <span id="yr">2026</span> · Mustafa Hamdy</div><div>Senior AI Automation Engineer · GTM Engineer</div></div></footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>

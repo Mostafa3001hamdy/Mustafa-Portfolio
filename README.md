@@ -1,28 +1,33 @@
 # Mustafa Hamdy — Portfolio
 
-**AI Automation Engineer** · n8n Specialist · LLM & Workflow Automation
+**Senior AI Automation Engineer · GTM Engineer** · n8n Specialist · LLM, RAG & Workflow Automation
 Live site → **https://mostafa3001hamdy.github.io/Mustafa-Portfolio/**
 
-A single-file, no-build portfolio showcasing production AI-automation systems I've designed and shipped — n8n workflows integrating LLMs (AWS Bedrock, Azure OpenAI GPT-4o), OCR, REST APIs, and 20+ SaaS platforms.
+A no-build portfolio showcasing production AI systems I've designed and shipped — 300+ n8n workflows integrating LLMs (Claude via AWS Bedrock / Anthropic API, Azure OpenAI GPT-4o, DeepSeek), PostgreSQL + pgvector RAG, OCR, REST APIs, and 25+ SaaS platforms — plus the GTM engineering systems (opportunity intelligence, AI outbound, CRM automation) built on top of them.
 
 ## Highlights
-- **100+** production workflows built
+- **300+** production workflows across two self-hosted n8n instances
+- **Enterprise RAG platform** — 6 knowledge sources, PostgreSQL + pgvector hybrid retrieval, RBAC
+- **14** public-sector / open-web opportunity sources monitored daily → AI bid / no-bid decision cards
 - **400+** LinkedIn profiles orchestrated (AI engagement engine, 5 runs/day)
-- **25,000+** contacts AI-segmented in HubSpot
-- **4,740** LinkedIn profiles enriched (batched from 4,740 → 10 API executions)
-- **785** verified senior-contact emails from a 2,000+ company campaign
+- **25,000+** contacts AI-segmented in HubSpot · **785** verified senior contacts from a 2,000+ company campaign
 
 ## Featured case studies
-1. **AI LinkedIn Lead Engagement Engine** — scraping → AI comments → DM outreach agent
-2. **WhatsApp → CRM Business-Card Pipeline** — Google Vision OCR + LLM extraction → HubSpot
-3. **AI Contact Segmentation** — domain grouping + website-content LLM classification (25k+ contacts)
-4. **Executive Reporting & Drift-Detection Suite** — Jira ingestion, reconciliation, RAG status
+1. **FortyGuard Brain** — enterprise RAG knowledge platform (query-planner agent, hybrid retrieval, RBAC)
+2. **Opportunity Intelligence Engine** — 14-source discovery → eligibility / capability / scoring agents → CEO decision cards
+3. **AI Outbound & Reply-Intent Engine** — decision-maker selection, multichannel AI outreach, reply classification
+4. **FortyGuardTrust** — trust-asset discovery, scoring, approval and content generation pipeline
+5. **AI Social Publishing Engine** — rules-gated Reddit + X publishing with prompt-injection-safe verification
+6. **Jira Delivery Intelligence & Platform Ops** — team syncs to PostgreSQL, backups, error alerting
+7. FortyAgent (in-dashboard agent), Hackathon Ops Platform, Slack AI support, WhatsApp OCR → CRM, LinkedIn engagement, HubSpot AI segmentation
 
 ## Structure
 ```
 .
-├── index.html      ← the site (self-contained: HTML + CSS + JS)
-├── workflows/      ← workflow screenshots
+├── index.html      ← the site
+├── styles.css      ← shared styles
+├── case/           ← one page per case study
+├── workflows/      ← workflow screenshots and canvas renders
 └── .nojekyll       ← serve static files as-is (no Jekyll processing)
 ```
 
@@ -35,4 +40,4 @@ Open `index.html` in any browser — no build step, no dependencies.
 - Email: mostafa3001mohamed@gmail.com
 
 ---
-© 2026 Mustafa Hamdy — built with n8n, AI & care.
+© 2026 Mustafa Hamdy — Senior AI Automation Engineer · GTM Engineer — built with n8n, AI & care.

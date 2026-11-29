@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Outbound & Reply-Intent Engine — Case Study — Mustafa Hamdy</title>
+<meta name="description" content="Case study: GTM outbound automation — AI decision-maker selection, waterfall enrichment, AI-personalized email and LinkedIn sequences via Unipile, and reply-intent classification that alerts humans only on positive replies." />
+<meta name="theme-color" content="#0b0a09" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=JetBrains+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#body">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Mustafa Hamdy<span class="dot">.</span></a>
+    <ul>
+      <li class="hide-sm"><a class="link" href="../index.html#work">Work</a></li>
+      <li class="hide-sm"><a class="link" href="../index.html#contact">Contact</a></li>
+      <li><a class="btn sm primary" href="../Mustafa-Hamdy-CV.pdf" download>Résumé</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="body">
+<section class="cstop">
+  <div class="wrap">
+    <a class="back" href="../index.html#work">← All work</a>
+    <div class="cshero">
+      <div class="eyebrow" style="margin-bottom:16px">Case Study <span class="dot">/</span> GTM Engineering · Outbound · Multichannel</div>
+      <h1>AI Outbound &amp; <em>Reply-Intent Engine</em></h1>
+      <p class="sub">From a qualified organization to a warm conversation: an agent picks the right decision-maker, enrichment finds their email, AI writes a role-specific email or LinkedIn message, and a reply monitor classifies intent so a human only steps in when a prospect says yes.</p>
+      <div class="actions">
+        <a class="btn ghost" href="../index.html#work">More case studies</a>
+        <a class="btn ghost" href="../Mustafa-Hamdy-CV.pdf" download>Résumé</a>
+      </div>
+    </div>
+    <div class="hero-shot"><img src="../workflows/53-bd-contact-outreach.png" alt="n8n workflow: BD contact outreach with AI-generated LinkedIn and email messages via Unipile and Gmail"></div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="facts">
+      <div class="f"><div class="fk">Role</div><div class="fv">Architecture, build &amp; operation</div></div>
+      <div class="f"><div class="fk">Stack</div><div class="fv">n8n · Apify · Unipile (LinkedIn) · Gmail · AWS Bedrock (Claude Opus 4.6) · Google Sheets · Webhooks</div></div>
+      <div class="f"><div class="fk">Type</div><div class="fv">GTM outbound · 3 core workflows</div></div>
+      <div class="f"><div class="fk">Impact</div><div class="fv">Multichannel sequences · positive-reply alerts only</div></div>
+    </div>
+
+    <div class="cbody">
+
+      <div class="block">
+        <h2><span class="n">01</span>Overview</h2>
+        <p>The outbound half of FortyGuard's GTM system. <b>Contact Enrichment</b> turns an organization-level opportunity into a named decision-maker: Apify LinkedIn search → an AI selection agent that prioritizes EHS, sustainability, risk, and operations leadership → fallback search and a review flag when no confident match exists. <b>Contact Outreach</b> runs the sequence: email where an address exists, otherwise LinkedIn InMail, direct message, or a 250-character connection note — each generated per contact, per role, per relevance reason. <b>Reply Monitoring</b> watches Gmail and a LinkedIn webhook, classifies every reply as positive / neutral / negative, and sends a concise internal alert with a recommended next action.</p>
+      </div>
+      <div class="block">
+        <h2><span class="n">02</span>Business problem</h2>
+        <p>Outreach quality collapses at scale when messages are templated and replies are missed. The team needed personalization that still sounds like FortyGuard, channel fallbacks when email is unavailable, and a way to surface only the replies that matter.</p>
+      </div>
+      <div class="block">
+        <h2><span class="n">03</span>Architecture</h2>
+        <div class="diagram">
+          <div class="legend"><span><i class="i-trig"></i>Trigger</span><span><i class="i-ai"></i>AI</span><span><i class="i-int"></i>Integration</span><span><i class="i-store"></i>Storage</span></div>
+          <div class="arch" role="img" aria-label="Enrichment selects a decision-maker, outreach generates and sends per-channel messages, and reply monitoring classifies intent and alerts a human on positive replies.">
+            <div class="tier"><div class="tl">Enrich (every 3h)</div><div class="tn"><span class="node trig">Schedule</span><span class="node store">Opportunity master</span><span class="node int">Apify LinkedIn search</span><span class="node ai">Decision-maker selection agent</span><span class="node int">Verify + fallback search</span><span class="node store">Contact master / review flag</span></div></div>
+            <div class="tier"><div class="tl">Outreach (daily)</div><div class="tn"><span class="node trig">Schedule</span><span class="node int">Waterfall email enrichment</span><span class="node ai">Email generator</span><span class="node ai">LinkedIn message generator</span><span class="node ai">Connection-note generator (≤250 chars)</span><span class="node int">Gmail send</span><span class="node int">Unipile: InMail / DM / connection request</span><span class="node store">Sent status + thread IDs</span></div></div>
+            <div class="tier"><div class="tl">Replies</div><div class="tn"><span class="node trig">Gmail trigger</span><span class="node trig">LinkedIn replies webhook</span><span class="node int">Match thread → opportunity</span><span class="node ai">Reply-intent classifier</span><span class="node ai">Alert composer</span><span class="node int">Human alert email</span><span class="node store">Reply status</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="block">
+        <h2><span class="n">04</span>Workflow — reply handling</h2>
+        <div class="diagram">
+          <div class="flow" role="img" aria-label="Reply arrives via Gmail or LinkedIn webhook, matched to the original outreach, latest reply extracted, intent classified, positive replies composed into an alert and emailed, status updated.">
+            <span class="node trig">Reply arrives</span><span class="arrow">→</span><span class="node store">Find outreach by thread</span><span class="arrow">→</span><span class="node int">Extract latest reply</span><span class="arrow">→</span><span class="node ai">Classify intent</span><span class="arrow">→</span><span class="node int">Positive?</span><span class="arrow">→</span><span class="node ai">Compose alert</span><span class="arrow">→</span><span class="node int">Email reviewer</span><span class="arrow">→</span><span class="node store">Update status</span>
+          </div>
+        </div>
+      </div>
+      <div class="block">
+        <h2><span class="n">05</span>Screenshots</h2>
+        <div class="gallery">
+          <figure><a href="../workflows/53-bd-contact-outreach.png" target="_blank" rel="noopener"><img src="../workflows/53-bd-contact-outreach.png" alt="n8n workflow: BD contact outreach" loading="lazy"></a><figcaption>Contact outreach — email vs LinkedIn routing, three message generators, Unipile sends</figcaption></figure>
+          <figure><a href="../workflows/54-bd-reply-monitoring.png" target="_blank" rel="noopener"><img src="../workflows/54-bd-reply-monitoring.png" alt="n8n workflow: BD reply monitoring" loading="lazy"></a><figcaption>Reply monitoring — Gmail + LinkedIn intake, intent classification, positive-reply alerts</figcaption></figure>
+        </div>
+      </div>
+      <div class="block">
+        <h2><span class="n">06</span>AI components</h2>
+        <ul>
+          <li><b>Decision-maker selection agent</b>: chooses exactly one person from search results using a documented priority order and seniority ladder; must belong to the target organization; returns structured JSON.</li>
+          <li><b>Message generators</b>: separate prompts for email, LinkedIn message, and connection note — each connects the Temperature API to a real problem for that role without unsupported claims; connection notes are hard-capped at 250 characters and written in “we / our” voice.</li>
+          <li><b>Reply-intent classifiers</b>: explicit definitions of positive (meeting, demo, pricing, integration question, introduces a stakeholder), neutral, and negative; the alert prompt forbids exaggeration.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2><span class="n">07</span>Integrations</h2>
+        <ul>
+          <li><b>Unipile</b> for LinkedIn user resolution, InMail, direct messages, and relation requests (account IDs removed from exported workflows).</li>
+          <li><b>Gmail</b> for sends and reply triggers with thread matching.</li>
+          <li><b>Apify</b> LinkedIn search actors with primary and fallback queries.</li>
+          <li><b>Google Sheets</b> as the contact and outreach ledger shared with the opportunity engine.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2><span class="n">08</span>Technical challenges</h2>
+        <ul>
+          <li>Channel routing with graceful degradation: email → InMail → DM → connection request, each with its own status column.</li>
+          <li>Thread-to-opportunity matching so replies land on the right record even weeks later.</li>
+          <li>Keeping tone consistent across three generators while personalizing per role and industry.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2><span class="n">09</span>Reliability engineering</h2>
+        <ul>
+          <li>Per-contact status and timestamps make every stage idempotent and resumable.</li>
+          <li>Rate pacing between sends; review flags instead of guesses when enrichment is unsure.</li>
+          <li>Human-in-the-loop by design: no automated follow-up on a positive reply — a person takes over.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2><span class="n">10</span>Business impact</h2>
+        <div class="itiles">
+          <div class="it"><div class="n">3</div><div class="l">Channels with automatic fallback</div></div>
+          <div class="it alt"><div class="n">1</div><div class="l">Decision-maker chosen per account</div></div>
+          <div class="it"><div class="n">3</div><div class="l">Intent classes on every reply</div></div>
+          <div class="it alt"><div class="n">0</div><div class="l">Positive replies missed</div></div>
+        </div>
+      </div>
+      <div class="block">
+        <h2><span class="n">11</span>Lessons learned</h2>
+        <p>Outbound automation earns trust by being conservative: one carefully chosen contact, one honest message, and a human alert only when there is real intent. The classifier's job is to protect attention, not to generate volume.</p>
+      </div>
+      <div class="block">
+        <h2><span class="n">12</span>Future improvements</h2>
+        <ul>
+          <li>Sequence steps (follow-up 2 / 3) with suppression on any reply.</li>
+          <li>A/B variants scored by positive-reply rate.</li>
+          <li>HubSpot deal creation on positive intent.</li>
+        </ul>
+      </div>
+      <div class="nextcase">
+        <div><div class="l">Next case</div><a href="trust-intelligence.html">FortyGuardTrust — Trust Asset Intelligence →</a></div>
+        <a class="btn ghost" href="../index.html#work">All work</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><div>© <span id="yr">2026</span> · Mustafa Hamdy</div><div>Senior AI Automation Engineer · GTM Engineer</div></div></footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>

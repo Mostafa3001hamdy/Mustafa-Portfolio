@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FortyGuard Brain — Enterprise RAG Knowledge Platform — Case Study — Mustafa Hamdy</title>
+<meta name="description" content="Case study: FortyGuard Brain — an RBAC-aware enterprise RAG platform. Multi-source ingestion (Gmail, Drive, meetings, Brevo, Jira) → AI knowledge extraction → PostgreSQL + pgvector hybrid retrieval → query-planner agent → grounded answers." />
+<meta name="theme-color" content="#0b0a09" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=JetBrains+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#body">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Mustafa Hamdy<span class="dot">.</span></a>
+    <ul>
+      <li class="hide-sm"><a class="link" href="../index.html#work">Work</a></li>
+      <li class="hide-sm"><a class="link" href="../index.html#contact">Contact</a></li>
+      <li><a class="btn sm primary" href="../Mustafa-Hamdy-CV.pdf" download>Résumé</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="body">
+<section class="cstop">
+  <div class="wrap">
+    <a class="back" href="../index.html#work">← All work</a>
+    <div class="cshero">
+      <div class="eyebrow" style="margin-bottom:16px">Case Study <span class="dot">/</span> RAG · Agentic AI · Knowledge Platform</div>
+      <h1>FortyGuard Brain — <em>Enterprise RAG Knowledge Platform</em></h1>
+      <p class="sub">A company-wide memory for FortyGuard: every relevant email, client document, meeting transcript, newsletter, and Jira task is extracted into structured knowledge, embedded, access-controlled, and made answerable through one chat endpoint that plans its own retrieval.</p>
+      <div class="actions">
+        <a class="btn ghost" href="../index.html#work">More case studies</a>
+        <a class="btn ghost" href="../Mustafa-Hamdy-CV.pdf" download>Résumé</a>
+      </div>
+    </div>
+    <div class="hero-shot"><img src="../workflows/50-brain-main-chat-agent.png" alt="n8n workflow: FortyGuard Brain main chat agent with query planner, structured SQL, knowledge and document retrieval, and answer composition"></div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="facts">
+      <div class="f"><div class="fk">Role</div><div class="fv">Architecture, build &amp; operation</div></div>
+      <div class="f"><div class="fk">Stack</div><div class="fv">n8n · PostgreSQL + pgvector · AWS Bedrock (Claude Opus 4.6, DeepSeek V3, GPT-OSS) · Gmail · Drive · Read.AI · Brevo · Jira</div></div>
+      <div class="f"><div class="fk">Type</div><div class="fv">Enterprise RAG · 12+ workflows</div></div>
+      <div class="f"><div class="fk">Impact</div><div class="fv">One chat endpoint over 6 knowledge sources · RBAC-gated</div></div>
+    </div>
+
+    <div class="cbody">
+
+      <div class="block">
+        <h2><span class="n">01</span>Overview</h2>
+        <p>FortyGuard Brain is an internal knowledge platform built as a family of n8n workflows on top of PostgreSQL. Ingestion workflows continuously turn raw company data into <b>knowledge items</b> (decisions, updates, blockers, requirements, client context) and <b>documents</b> (full text, chunked and embedded). A main chat agent answers questions by planning which retrieval path to use — structured SQL over the knowledge schema, full-text search over knowledge items, or hybrid vector + FTS search over document chunks — then fuses the evidence and composes a grounded answer with citations and resource links.</p>
+        <p>Access control is built in from the first byte: an AI classifier labels every item for sensitivity, client, and secrets; policies attach allowed groups and users; and a tokenized request → approval → grant flow lets employees ask for access to restricted knowledge without a human touching the database.</p>
+      </div>
+      <div class="block">
+        <h2><span class="n">02</span>Business problem</h2>
+        <p>Company knowledge lived in three Gmail mailboxes, dozens of client Drive folders, Read.AI meeting recordings, Brevo campaigns, and Jira — searchable only by the person who happened to remember where something was. New hires, cross-team questions (“what did we promise this client?”), and leadership requests (“what are the open blockers on the ML roadmap?”) all required manual digging.</p>
+        <p>The goal was a single assistant that answers from <b>evidence</b>, not guesswork, respects who is allowed to see what, and keeps itself up to date without anyone curating it.</p>
+      </div>
+      <div class="block">
+        <h2><span class="n">03</span>Architecture</h2>
+        <div class="diagram">
+          <div class="legend"><span><i class="i-trig"></i>Trigger</span><span><i class="i-ai"></i>AI</span><span><i class="i-int"></i>Integration</span><span><i class="i-store"></i>Storage</span></div>
+          <div class="arch" role="img" aria-label="Sources feed extraction agents, which write classified knowledge and documents into PostgreSQL with pgvector; the chat agent plans retrieval across SQL, full-text and vector search and composes a cited answer; a separate access-request flow gates restricted content.">
+            <div class="tier"><div class="tl">Sources</div><div class="tn"><span class="node trig">Gmail triggers ×3 (access / support / tech)</span><span class="node trig">Drive daily scan (clients + company)</span><span class="node trig">Read.AI meeting webhook</span><span class="node trig">Brevo campaigns (daily)</span><span class="node trig">Jira team syncs (3h)</span></div></div>
+            <div class="tier"><div class="tl">Extraction</div><div class="tn"><span class="node ai">Relevance classifier (GPT-OSS / DeepSeek)</span><span class="node ai">Knowledge-item extraction agent</span><span class="node ai">RBAC classifier (sensitivity · client · secrets)</span><span class="node int">Policy engine → allowed groups / users</span></div></div>
+            <div class="tier"><div class="tl">Storage</div><div class="tn"><span class="node store">knowledge_items</span><span class="node store">documents + document_chunks</span><span class="node store">pgvector embeddings (Bedrock)</span><span class="node store">employees · clients · RBAC tables</span><span class="node int">Ingestion queue API (chunk + embed)</span></div></div>
+            <div class="tier"><div class="tl">Answering</div><div class="tn"><span class="node trig">/brain-message webhook</span><span class="node ai">Query planner (Claude Opus 4.6)</span><span class="node ai">Structured SQL generator + validator</span><span class="node store">FTS + vector hybrid search</span><span class="node ai">Answer composer with citations</span><span class="node store">Per-user chat memory</span></div></div>
+            <div class="tier"><div class="tl">Access</div><div class="tn"><span class="node trig">/access-request webhook</span><span class="node store">Stored functions: submit · claim · decide</span><span class="node int">Approval email → tokenized review page</span><span class="node int">Decision applied → requester notified</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="block">
+        <h2><span class="n">04</span>Workflow — answering a question</h2>
+        <div class="diagram">
+          <div class="flow" role="img" aria-label="Chat webhook, load history, query planner decides retrieval, structured SQL generated and validated, knowledge FTS and hybrid document search run, results fused, answer composed, turn saved, response returned.">
+            <span class="node trig">Chat webhook</span><span class="arrow">→</span><span class="node store">Load clean history</span><span class="arrow">→</span><span class="node ai">Query planner</span><span class="arrow">→</span><span class="node int">Direct reply?</span><span class="arrow">→</span><span class="node ai">Generate SQL</span><span class="arrow">→</span><span class="node int">Validate SQL</span><span class="arrow">→</span><span class="node store">Execute</span><span class="arrow">→</span><span class="node store">Knowledge FTS</span><span class="arrow">→</span><span class="node store">Chunk FTS + pgvector</span><span class="arrow">→</span><span class="node ai">Fuse hybrid results</span><span class="arrow">→</span><span class="node store">Normalize resource links</span><span class="arrow">→</span><span class="node ai">Compose answer</span><span class="arrow">→</span><span class="node store">Save turn</span><span class="arrow">→</span><span class="node int">Respond</span>
+          </div>
+        </div>
+      </div>
+      <div class="block">
+        <h2><span class="n">05</span>Screenshots</h2>
+        <div class="gallery">
+          <figure><a href="../workflows/50-brain-main-chat-agent.png" target="_blank" rel="noopener"><img src="../workflows/50-brain-main-chat-agent.png" alt="n8n workflow: Brain main chat agent" loading="lazy"></a><figcaption>Main chat agent — planner → SQL / knowledge / document retrieval → compose</figcaption></figure>
+          <figure><a href="../workflows/70-brain-gmail-sync.png" target="_blank" rel="noopener"><img src="../workflows/70-brain-gmail-sync.png" alt="n8n workflow: Gmail knowledge items sync" loading="lazy"></a><figcaption>Gmail knowledge sync — relevance → extraction → RBAC → upsert → ingestion queue</figcaption></figure>
+          <figure><a href="../workflows/59-brain-clients-drive-sync.png" target="_blank" rel="noopener"><img src="../workflows/59-brain-clients-drive-sync.png" alt="n8n workflow: clients Google Drive synchronization" loading="lazy"></a><figcaption>Clients Drive sync — queued folder traversal, client resolution, document ingestion</figcaption></figure>
+          <figure><a href="../workflows/60-brain-meeting-ingestion.png" target="_blank" rel="noopener"><img src="../workflows/60-brain-meeting-ingestion.png" alt="n8n workflow: meeting knowledge ingestion" loading="lazy"></a><figcaption>Read.AI meeting ingestion — knowledge items, document, RBAC classification</figcaption></figure>
+          <figure><a href="../workflows/62-brain-secure-access.png" target="_blank" rel="noopener"><img src="../workflows/62-brain-secure-access.png" alt="n8n workflow: secure access decision" loading="lazy"></a><figcaption>Secure access decision — tokenized approval links and decision webhook</figcaption></figure>
+        </div>
+      </div>
+      <div class="block">
+        <h2><span class="n">06</span>AI components</h2>
+        <ul>
+          <li><b>Query planner agent</b> (Claude Opus 4.6, structured output): resolves conversational references from history, decides whether to answer directly or retrieve, and emits a resolved query, temporal context, and resource-lookup flags.</li>
+          <li><b>Structured SQL generation</b>: an LLM chain writes read-only SQL against the knowledge schema; a validator rejects anything outside the allow-list before execution.</li>
+          <li><b>Hybrid retrieval</b>: PostgreSQL <code>websearch_to_tsquery</code> full-text search over knowledge items and document chunks, fused with pgvector similarity on AWS Bedrock embeddings.</li>
+          <li><b>Extraction agents</b>: relevance classification and knowledge-item extraction run on cheaper models (GPT-OSS-20B / DeepSeek V3), reserving Opus for planning and composition — a deliberate cost-routing decision.</li>
+          <li><b>RBAC classifier</b>: labels information type, client, sensitivity, confidence and whether the content contains secrets — classifying content, never deciding permissions.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2><span class="n">07</span>Integrations</h2>
+        <ul>
+          <li><b>Gmail</b> — three mailbox triggers with pre-filters, plus historical backfill workflows.</li>
+          <li><b>Google Drive</b> — scheduled traversal of client and company folders with a PostgreSQL work queue (claim → list → commit) so large trees never time out.</li>
+          <li><b>Read.AI</b> — meeting transcripts arrive via webhook, normalized into knowledge items and a full document.</li>
+          <li><b>Brevo &amp; Jira</b> — campaigns and team tasks synced as additional evidence types.</li>
+          <li><b>Ingestion API</b> — documents are queued to a backend service for chunking and embedding; status is written back to the <code>documents</code> table.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2><span class="n">08</span>Technical challenges</h2>
+        <ul>
+          <li>Making an LLM-written SQL path safe: strict schema prompt, read-only validation, and a fallback to text retrieval when the plan is not executable.</li>
+          <li>Access control that scales: client identity is resolved or created by stored functions, participant emails grant client-scoped access automatically, and employees sync from the HR sheet into RBAC roles.</li>
+          <li>Idempotent ingestion across sources: deterministic IDs (<code>DOC-ACCESS-GMAIL-&lt;thread&gt;</code>), version-aware upserts, and “already indexed” short-circuits avoid re-embedding.</li>
+          <li>Conversation hygiene: only human/AI turns are loaded into context; a reset endpoint clears a session cleanly.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2><span class="n">09</span>Reliability engineering</h2>
+        <ul>
+          <li><b>Claim tokens</b> on approval emails prevent duplicate notifications when workflows overlap.</li>
+          <li><b>Queue-based traversal</b> for Drive with pending / processing / done states and failure marking per document.</li>
+          <li><b>Cost routing</b>: small models for high-volume classification, frontier model only where judgment matters.</li>
+          <li><b>Observability</b>: ingestion status and last error stored per document; global error workflow emails failures.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2><span class="n">10</span>Business impact</h2>
+        <div class="itiles">
+          <div class="it"><div class="n">6</div><div class="l">Knowledge sources unified</div></div>
+          <div class="it alt"><div class="n">1</div><div class="l">Chat endpoint for the whole company</div></div>
+          <div class="it"><div class="n">3</div><div class="l">Retrieval modes fused per answer</div></div>
+          <div class="it alt"><div class="n">0</div><div class="l">Manual curation required</div></div>
+        </div>
+      </div>
+      <div class="block">
+        <h2><span class="n">11</span>Lessons learned</h2>
+        <p>RAG quality is mostly an ingestion-quality problem. Spending effort on relevance gating, deterministic IDs, and RBAC at write time made the answering side simple and trustworthy. Letting the planner choose between structured SQL and semantic search beat forcing everything through embeddings.</p>
+      </div>
+      <div class="block">
+        <h2><span class="n">12</span>Future improvements</h2>
+        <ul>
+          <li>Answer-quality evals with a golden question set and LLM-as-judge.</li>
+          <li>Re-ranking stage on fused results.</li>
+          <li>Slack and WhatsApp front-ends on the same endpoint (prototype exists).</li>
+        </ul>
+      </div>
+      <div class="nextcase">
+        <div><div class="l">Next case</div><a href="opportunity-intelligence.html">Opportunity Intelligence Engine →</a></div>
+        <a class="btn ghost" href="../index.html#work">All work</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><div>© <span id="yr">2026</span> · Mustafa Hamdy</div><div>Senior AI Automation Engineer · GTM Engineer</div></div></footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>

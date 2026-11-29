@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FortyGuardTrust — Trust Asset Intelligence Pipeline — Case Study — Mustafa Hamdy</title>
+<meta name="description" content="Case study: a multi-workflow pipeline that discovers external and internal mentions of FortyGuard, deduplicates and classifies them, scores credibility, routes them through tokenized human approval, and generates marketing-ready content." />
+<meta name="theme-color" content="#0b0a09" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=JetBrains+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#body">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Mustafa Hamdy<span class="dot">.</span></a>
+    <ul>
+      <li class="hide-sm"><a class="link" href="../index.html#work">Work</a></li>
+      <li class="hide-sm"><a class="link" href="../index.html#contact">Contact</a></li>
+      <li><a class="btn sm primary" href="../Mustafa-Hamdy-CV.pdf" download>Résumé</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="body">
+<section class="cstop">
+  <div class="wrap">
+    <a class="back" href="../index.html#work">← All work</a>
+    <div class="cshero">
+      <div class="eyebrow" style="margin-bottom:16px">Case Study <span class="dot">/</span> AI Pipeline · Social Listening · Content</div>
+      <h1>FortyGuardTrust — <em>Trust Asset Intelligence</em></h1>
+      <p class="sub">Ten workflows that find every credible mention of FortyGuard — on the web, on social, in emails, calendars and meeting transcripts — turn it into a scored, approved trust asset, and write the marketing copy.</p>
+      <div class="actions">
+        <a class="btn ghost" href="../index.html#work">More case studies</a>
+        <a class="btn ghost" href="../Mustafa-Hamdy-CV.pdf" download>Résumé</a>
+      </div>
+    </div>
+    <div class="hero-shot"><img src="../workflows/56-trust-mention-discovery.png" alt="n8n workflow: external mention discovery engine with open-web search, strategic source monitoring, Jina reader and duplicate detection"></div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="facts">
+      <div class="f"><div class="fk">Role</div><div class="fv">Architecture, build &amp; operation</div></div>
+      <div class="f"><div class="fk">Stack</div><div class="fv">n8n · Apify · Jina Reader · Read.AI · Gmail · Google Calendar · AWS Bedrock (Claude Opus 4.6) · Google Sheets · Webhooks</div></div>
+      <div class="f"><div class="fk">Type</div><div class="fv">Intelligence pipeline · 10+ workflows</div></div>
+      <div class="f"><div class="fk">Impact</div><div class="fv">Weekly discovery → scored assets → approved content</div></div>
+    </div>
+
+    <div class="cbody">
+
+      <div class="block">
+        <h2><span class="n">01</span>Overview</h2>
+        <p>FortyGuardTrust is a staged pipeline. <b>Discovery</b> runs weekly open-web searches per keyword (Apify), monitors strategic sources, scrapes Instagram / LinkedIn / X mentions, and collects internal Gmail and Calendar items. <b>Conversion</b> reads each URL through Jina Reader or a PDF parser and extracts a raw mention. <b>Duplicate detection</b>, <b>AI classification</b> (is FortyGuard the primary subject? what kind of asset?), and a <b>Trust Score engine</b> run every 15 minutes over the queue. Assets above threshold go to a tokenized approval email; approved assets feed an <b>AI content generation</b> engine and the website feed.</p>
+      </div>
+      <div class="block">
+        <h2><span class="n">02</span>Business problem</h2>
+        <p>Testimonials, press, partner recognition and customer praise were scattered across the web, inboxes and meeting recordings — and nobody had time to collect them, let alone verify and rewrite them for marketing. The company needed a continuously updated, credibility-scored library of trust assets with a lightweight approval step.</p>
+      </div>
+      <div class="block">
+        <h2><span class="n">03</span>Architecture</h2>
+        <div class="diagram">
+          <div class="legend"><span><i class="i-trig"></i>Trigger</span><span><i class="i-ai"></i>AI</span><span><i class="i-int"></i>Integration</span><span><i class="i-store"></i>Storage</span></div>
+          <div class="arch" role="img" aria-label="Discovery sources feed conversion and dedup; AI pre-check, classification and trust scoring judge each mention; approval emails with tokens gate publication; approved assets drive content generation and the website feed.">
+            <div class="tier"><div class="tl">Discover</div><div class="tn"><span class="node trig">Weekly keyword search (Apify)</span><span class="node trig">Strategic source monitor (30 min)</span><span class="node trig">Social scrapers: IG · LinkedIn · X</span><span class="node trig">Internal: Gmail + Calendar (nightly)</span><span class="node trig">Read.AI transcripts (webhook)</span></div></div>
+            <div class="tier"><div class="tl">Convert</div><div class="tn"><span class="node int">Jina Reader / PDF download</span><span class="node ai">Information extractor</span><span class="node store">raw_mentions sheet</span><span class="node int">Duplicate detection engine</span></div></div>
+            <div class="tier"><div class="tl">Judge</div><div class="tn"><span class="node ai">Pre-check: mentions FortyGuard?</span><span class="node ai">Classification engine</span><span class="node ai">Trust Score engine</span><span class="node ai">Quote extraction (email · calendar · meeting)</span></div></div>
+            <div class="tier"><div class="tl">Approve &amp; publish</div><div class="tn"><span class="node int">Daily approval email, tokenized links</span><span class="node trig">Approval webhook</span><span class="node ai">Content generation engine</span><span class="node store">Master + content queue</span><span class="node int">Website feed</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="block">
+        <h2><span class="n">04</span>Workflow — one mention</h2>
+        <div class="diagram">
+          <div class="flow" role="img" aria-label="Keyword search, internal sources excluded, page read, mention extracted, deduplicated, pre-checked, classified, trust-scored, approval email, approve webhook, content generated, published to feed.">
+            <span class="node trig">Keyword search</span><span class="arrow">→</span><span class="node int">Exclude internal sources</span><span class="arrow">→</span><span class="node int">Jina Reader</span><span class="arrow">→</span><span class="node ai">Extract mention</span><span class="arrow">→</span><span class="node int">Dedup</span><span class="arrow">→</span><span class="node ai">Pre-check</span><span class="arrow">→</span><span class="node ai">Classify</span><span class="arrow">→</span><span class="node ai">Trust score</span><span class="arrow">→</span><span class="node int">Approval email</span><span class="arrow">→</span><span class="node trig">Approve webhook</span><span class="arrow">→</span><span class="node ai">Generate content</span><span class="arrow">→</span><span class="node store">Feed</span>
+          </div>
+        </div>
+      </div>
+      <div class="block">
+        <h2><span class="n">05</span>Screenshots</h2>
+        <div class="gallery">
+          <figure><a href="../workflows/56-trust-mention-discovery.png" target="_blank" rel="noopener"><img src="../workflows/56-trust-mention-discovery.png" alt="n8n workflow: external mention discovery engine" loading="lazy"></a><figcaption>External mention discovery — open web, strategic sources, URL → raw mention, duplicate detection</figcaption></figure>
+          <figure><a href="../workflows/57-trust-quote-extraction.png" target="_blank" rel="noopener"><img src="../workflows/57-trust-quote-extraction.png" alt="n8n workflow: AI quote extraction engine" loading="lazy"></a><figcaption>AI quote extraction — pre-check and extraction agents for emails and calendar events, trust scoring</figcaption></figure>
+          <figure><a href="../workflows/71-trust-score-engine.png" target="_blank" rel="noopener"><img src="../workflows/71-trust-score-engine.png" alt="n8n workflow: trust score engine" loading="lazy"></a><figcaption>Trust Score engine — 15-minute queue processing with structured scoring</figcaption></figure>
+        </div>
+      </div>
+      <div class="block">
+        <h2><span class="n">06</span>AI components</h2>
+        <ul>
+          <li><b>Pre-check agents</b> cheaply answer “does this actually mention FortyGuard / contain credible recognition?” before any expensive extraction.</li>
+          <li><b>Classification engine</b> decides whether FortyGuard is the primary subject and what asset type the mention is.</li>
+          <li><b>Trust Score engine</b> evaluates credibility, importance and usefulness and returns a transparent score with reasoning — it never reclassifies or re-deduplicates.</li>
+          <li><b>Quote / trust-asset extraction</b> for emails, calendar events and meeting transcripts: exact quotes only, speaker and organization attribution, no fabrication.</li>
+          <li><b>Content generation engine</b> transforms an approved asset into concise, accurate marketing copy.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2><span class="n">07</span>Integrations</h2>
+        <ul>
+          <li><b>Apify</b> search and social scrapers; <b>Jina Reader</b> for clean markdown of any URL; PDF download and parsing.</li>
+          <li><b>Gmail / Google Calendar</b> nightly collection; <b>Read.AI</b> transcripts forwarded to the Brain platform as well.</li>
+          <li><b>Google Sheets</b> queues with triggers chaining stages; tokenized approval links handled by webhooks.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2><span class="n">08</span>Technical challenges</h2>
+        <ul>
+          <li>Noise control: internal sources excluded at search time, duplicate detection on normalized URLs, and a cheap pre-check before classification.</li>
+          <li>Multi-trigger workflows (manual, schedule, sheet trigger) that stay idempotent on shared queues.</li>
+          <li>Keeping extracted quotes verbatim and attributed so marketing never publishes an invented line.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2><span class="n">09</span>Reliability engineering</h2>
+        <ul>
+          <li>Status columns per stage; every engine filters for its own pending state and runs on a short schedule.</li>
+          <li>Approval tokens expire and are single-use.</li>
+          <li>Backfill workflows for historical mailboxes mirror the live triggers.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2><span class="n">10</span>Business impact</h2>
+        <div class="itiles">
+          <div class="it"><div class="n">10<em>+</em></div><div class="l">Workflows in the pipeline</div></div>
+          <div class="it alt"><div class="n">5</div><div class="l">Discovery channels</div></div>
+          <div class="it"><div class="n">15<em> min</em></div><div class="l">Queue cadence for AI stages</div></div>
+          <div class="it alt"><div class="n">1<em> click</em></div><div class="l">Human approval per asset</div></div>
+        </div>
+      </div>
+      <div class="block">
+        <h2><span class="n">11</span>Lessons learned</h2>
+        <p>Treat an AI pipeline like a factory line: one narrow job per station, explicit hand-off states, and a cheap gate in front of every expensive step. That structure made it easy to add meeting transcripts and calendar events as new sources months later.</p>
+      </div>
+      <div class="block">
+        <h2><span class="n">12</span>Future improvements</h2>
+        <ul>
+          <li>Sentiment trend dashboard over time.</li>
+          <li>Auto-suggested placement (website section, deck, proposal) per asset.</li>
+          <li>Vector search over the asset library for proposal writers.</li>
+        </ul>
+      </div>
+      <div class="nextcase">
+        <div><div class="l">Next case</div><a href="social-publishing-engine.html">AI Social Publishing Engine →</a></div>
+        <a class="btn ghost" href="../index.html#work">All work</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><div>© <span id="yr">2026</span> · Mustafa Hamdy</div><div>Senior AI Automation Engineer · GTM Engineer</div></div></footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>
