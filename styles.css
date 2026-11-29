@@ -314,9 +314,7 @@ footer .heart{color:var(--accent)}
 .hlc::before{content:'';position:absolute;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--accent),#6366f1);opacity:0;transition:opacity .25s}
 .hlc:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--line-2)}
 .hlc:hover::before{opacity:1}
-.hlc .ico{width:42px;height:42px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
-.hlc .ico svg{width:22px;height:22px}
-.hlc h3{font-size:18px;font-weight:700;letter-spacing:-.01em}
+.hlc h3{font-size:18px;font-weight:700;letter-spacing:-.01em;padding-top:4px}
 .hlc p{font-size:14.5px;color:var(--ink-soft);line-height:1.6;flex:1}
 .hlc p b{color:var(--ink);font-weight:600}
 /* staggered reveal of card grids */
