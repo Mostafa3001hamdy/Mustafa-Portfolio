@@ -1,6 +1,6 @@
 # Mustafa Hamdy — Portfolio
 
-**Senior AI Automation Engineer · GTM Engineer** · n8n Specialist · LLM, RAG & Workflow Automation
+**AI Automation Engineer · GTM Engineer** · n8n Specialist · LLM, RAG & Workflow Automation
 Live site → **https://mostafa3001hamdy.github.io/Mustafa-Portfolio/**
 
 A no-build portfolio showcasing production AI systems I've designed and shipped — 300+ n8n workflows integrating LLMs (Claude via AWS Bedrock / Anthropic API, Azure OpenAI GPT-4o, DeepSeek), PostgreSQL + pgvector RAG, OCR, REST APIs, and 25+ SaaS platforms — plus the GTM engineering systems (opportunity intelligence, AI outbound, CRM automation) built on top of them.
@@ -40,4 +40,4 @@ Open `index.html` in any browser — no build step, no dependencies.
 - Email: mostafa3001mohamed@gmail.com
 
 ---
-© 2026 Mustafa Hamdy — Senior AI Automation Engineer · GTM Engineer — built with n8n, AI & care.
+© 2026 Mustafa Hamdy — AI Automation Engineer · GTM Engineer — built with n8n, AI & care.
